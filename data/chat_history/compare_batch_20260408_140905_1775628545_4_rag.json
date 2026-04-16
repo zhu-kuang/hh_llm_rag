@@ -1,0 +1,27 @@
+[
+  {
+    "type": "human",
+    "data": {
+      "content": "受操纵能力限制船和普通动力船相遇，谁优先？",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": null
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "根据提供的参考资料，答案明确如下：\n\n**受操纵能力限制船（vessel restricted in her ability to maneuver）优先，普通动力船（power-driven vessel）必须让路。**\n\n依据为：\n- **Rule 18(a)(ii)**（第42页）明确规定：  \n  *\"A power-driven vessel underway shall keep out of the way of [...] a vessel restricted in her ability to maneuver.\"*  \n  （普通动力船在航行时必须为受操纵能力限制船让路。）\n\n- **Rule 18(d)**（第42页）进一步强调：  \n  *\"Any vessel other than a vessel not under command or a vessel restricted in her ability to maneuver shall, if the circumstances of the case admit, avoid impeding the safe passage of a vessel constrained by her draft...\"*  \n  （除不操纵能力船和受操纵能力限制船外，其他船舶应避免妨碍受操纵能力限制船的航行。）\n\n**结论**：  \n当受操纵能力限制船与普通动力船相遇时，**普通动力船必须主动让路**，受操纵能力限制船享有优先通行权。这是国际航行规则（规则18）的明确规定，无需依赖其他规则（如Head-on或Crossing Situation规则）。\n\n> 注：此结论严格基于提供的参考资料（navrules.pdf），未引用额外规则。",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "ai",
+      "name": null,
+      "id": null,
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null
+    }
+  }
+]

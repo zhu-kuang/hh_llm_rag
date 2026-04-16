@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+*.so
+.python-version
+
+# Virtual env
+.venv/
+venv/
+env/
+
+# Tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Streamlit/runtime
+.streamlit/
+
+# Generated project artifacts
+code/evaluation/results/
+data/index/
+data/chat_history/
+data/processed/ingest_records.json
+data/processed/navrules_chunks.jsonl
+
+# Local secrets
+.env
+.env.*
+

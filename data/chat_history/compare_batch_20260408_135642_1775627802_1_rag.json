@@ -1,0 +1,27 @@
+[
+  {
+    "type": "human",
+    "data": {
+      "content": "作为直航船，应该一直不动吗？",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": null
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "根据提供的参考资料，作为直航船（stand-on vessel）**不应该一直不动**。规则17（Action by Stand-on Vessel）明确规定：\n\n**(a)(i)** \"Where one of two vessels is to keep out of the way the other shall keep her course and speed.\"  \n（当两船中有一船需让路时，另一船应保持航向和航速。）\n\n**但是**，规则17同时规定了例外情况：\n\n**(a)(ii)** \"The latter vessel may however take action to avoid collision by her maneuver alone, as soon as it becomes apparent to her that the vessel required to keep out of the way is not taking appropriate action in compliance with these Rules.\"  \n（但当直航船发现让路船未按规则采取适当行动时，可单独采取行动避免碰撞。）\n\n**(b)** \"When, from any cause, the vessel required to keep her course and speed finds herself so close that collision cannot be avoided by the action of the give-way vessel alone, she shall take such action as will best aid to avoid collision.\"  \n（当直航船发现情况已非常接近，仅靠让路船行动无法避免碰撞时，应采取最佳行动避免碰撞。）\n\n### 可执行建议：\n1. **保持航向和航速**：作为直航船，首要义务是保持航向和航速（规则17(a)(i)）。\n2. **密切观察让路船行动**：持续监控让路船是否按规则采取行动（规则5：瞭望）。\n3. **立即行动条件**：\n   - 当发现让路船**未采取适当行动**（规则17(a)(ii)）；或\n   - 当情况已**非常紧急**（规则17(b)），仅靠让路船行动无法避免碰撞。\n4. **采取有效行动**：行动应能最大程度避免碰撞（如调整航向/航速），但需避免规则17(c)中规定的限制（如交叉相遇时避免向左转向）。\n\n> **关键提示**：直航船的义务是\"保持航向航速\"，但**不是绝对不动**。规则17明确赋予直航船在必要时采取行动的权利和义务。若直航船\"一直不动\"而让路船也未行动，将导致碰撞风险，违反规则17(b)。\n\n（依据：参考资料 [page] 40, RULE 17）",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "ai",
+      "name": null,
+      "id": null,
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null
+    }
+  }
+]

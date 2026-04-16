@@ -1,0 +1,27 @@
+[
+  {
+    "type": "human",
+    "data": {
+      "content": "什么时候应尽早、明显地采取行动？",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": null
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "根据提供的参考资料，应尽早、明显地采取行动的情况如下：\n\n1. **当船舶被要求为另一艘船让路时**（规则16）：\n   > \"Every vessel which is directed to keep out of the way of another vessel shall, so far as possible, take early and substantial action to keep well clear.\"\n\n2. **在避免碰撞的任何情况下**（规则8）：\n   > \"Any action taken to avoid collision shall, if the circumstances of the case admit, be positive, made in ample time and with due regard to the observance of good seamanship.\"\n   > \"Any alteration of course and/or speed to avoid collision shall, if the circumstances of the case admit, be large enough to be readily apparent to another vessel observing visually or by radar; a succession of small alterations of course and/or speed should be avoided.\"\n\n3. **当直航船发现让路船未采取适当行动时**（规则17）：\n   > \"The latter vessel may however take action to avoid collision by her maneuver alone, as soon as it becomes apparent to her that the vessel required to keep out of the way is not taking appropriate action in compliance with these Rules.\"\n\n4. **当需要避免碰撞或需要更多时间评估情况时**（规则8）：\n   > \"If necessary to avoid collision or allow more time to assess the situation, a vessel shall slacken her speed or take all way off by stopping or reversing her means of propulsion.\"\n\n**可执行建议**：\n- 让路船应尽早、实质性地采取行动（规则16）\n- 任何避让行动应足够大、明显，避免一系列小幅度调整（规则8）\n- 直航船在确认让路船未采取适当行动后，应立即采取行动（规则17）\n- 如必要，应减速或停止以避免碰撞（规则8）\n\n这些行动必须在\"充分时间内\"进行，确保其他船舶能明显察觉，并保持安全距离，直至对方完全通过。",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "ai",
+      "name": null,
+      "id": null,
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null
+    }
+  }
+]

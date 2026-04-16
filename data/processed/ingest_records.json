@@ -1,0 +1,14 @@
+{
+  "/home/zhukuang/projects/HH_llm/data/navrules.pdf": {
+    "source": "navrules.pdf",
+    "file_md5": "f1612b5dc9a5005b13229b74500d51c8",
+    "page_count": 226,
+    "chunk_count": 369
+  },
+  "D:\\cx_proj\\HH_llm\\data\\navrules.pdf": {
+    "source": "navrules.pdf",
+    "file_md5": "f1612b5dc9a5005b13229b74500d51c8",
+    "page_count": 226,
+    "chunk_count": 365
+  }
+}

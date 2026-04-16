@@ -1,0 +1,27 @@
+[
+  {
+    "type": "human",
+    "data": {
+      "content": "什么时候应尽早、明显地采取行动？",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": null
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "根据提供的参考资料，应尽早、明显地采取行动的时机如下：\n\n1. **当您是让路船（give-way vessel）时**：\n   - 根据RULE 16（INLAND和INTERNATIONAL规则）：\"Every vessel which is directed to keep out of the way of another vessel shall, so far as possible, take early and substantial action to keep well clear.\"\n   - 您应尽早、明显地采取行动以保持足够距离，避免碰撞。\n\n2. **当您是保向保速船（stand-on vessel）且发现让路船未采取适当行动时**：\n   - 根据RULE 17(a)(ii)：\"The latter vessel may however take action to avoid collision by her maneuver alone, as soon as it becomes apparent to her that the vessel required to keep out of the way is not taking appropriate action in compliance with these Rules.\"\n   - 您应立即采取行动，避免碰撞。\n\n3. **在任何避免碰撞的情况下**：\n   - 根据RULE 8(a)：\"Any action taken to avoid collision shall, if the circumstances of the case admit, be positive, made in ample time and with due regard to the observance of good seamanship.\"\n   - 根据RULE 8(b)：\"Any alteration of course or speed to avoid collision shall, if the circumstances of the case admit, be large enough to be readily apparent to another vessel observing visually or by radar; a succession of small alterations of course or speed should be avoided.\"\n\n**可执行建议**：\n- 作为让路船，您应尽早（在足够远距离时）、明显（大幅度）采取行动，避免碰撞。\n- 作为保向保速船，当您发现让路船未采取适当行动时，应立即采取明显行动。\n- 任何行动都应足够大，使对方能明显观察到，避免一系列小幅度调整。\n- 如果必要，可减速或完全停止，为评估情况提供更多时间。\n\n总结：当您被指示为另一艘船让路时，或当您作为保向保速船发现让路船未采取适当行动时，应尽早、明显地采取行动。",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "ai",
+      "name": null,
+      "id": null,
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null
+    }
+  }
+]

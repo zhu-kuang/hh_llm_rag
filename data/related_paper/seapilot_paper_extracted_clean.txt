@@ -1,0 +1,1297 @@
+
+===== PAGE 1 =====
+.
+本文网址： http://www.ship-research.com/cn/article/doi/10.19693/j.issn.1673-3185.04496 期刊网址： www.ship-research.com
+引用格式： 刘 雅 琦, 唐 昊, 王 欣 安, 等 . 面 向 船 舶 航 行 决 策 任 务 的 大 模 型 技 术 应 用 研 究[J]. 中 国 舰 船 研 究, 2025, 20(6):
+90–100.
+LIU Y Q, TANG H, WANG X A, et al. Research on the application of large language models for ship navigation decision-
+making[J]. Chinese Journal of Ship Research, 2025, 20(6): 90–100 (in Chinese).
+ 
+面向船舶航行决策任务的大模型
+技术应用研究
+扫码阅读全文
+刘雅
+琦
+1
+，唐昊
+1
+，王欣安
+1
+，郭力峰
+1
+，李澳妍
+2
+，钟琮玮
+*1
+1 中国舰船研究设计中心，上海 201108
+2 北京抖音信息服务有限公司，北京 100080
+摘    要:［目
+的］针对现有船舶智能航行决策系统泛化能力受限 、决策结果缺乏可解释性等问题 ，以开阔水域
+船舶自主避碰任务为切入点 ，围绕数据和算法两个方面开展大模型技术应用研究。 ［方法 ］首先 ，基于船载
+自动识别系统 （AIS）历史数据挖掘船舶航行会遇场景 ，构建真实船舶航行场景库。其次 ，通过场景 −指令映射
+模 块 将 场 景 信 息 转 换 为 语 言 描 述， 提 供 大 模 型 推 理 基 础 。 通 过 分 析 船 舶 航 行 决 策 任 务 元 素， 构 建 认 知、 分
+析、决 策 的 逐 级 推 理 框 架，提 出 一 种 面 向 船 舶 航 行 决 策 任 务 的 大 模 型，实 现 递 进 式 航 行 场 景 理 解、驾 驶 决 策
+生成和航行轨迹规划。最后 ，通过定性与定量试验对本文方法进行验证。 ［结果 ］结果表明 ，在航行场景问
+答任务中 ，大模型展现出对航行场景的高水平理解能力。在驾驶动作决策与轨迹规划任务中 ，方向动作分类
+的 F1 值达到 0.92，速度动作分类的 F1 值达到 0.82，轨迹规划误差在 10 m 以下 ，证明了该方法在船舶自主航行
+决策与规划任务中的有效性。 ［结论 ］所提方法为船舶自主航行的发展提供了新的技术路径。
+关键词： 大语言模型 ；智能船舶 ；自主航行 ；自主决策 ；自动识别系统 ；避碰 ；数据挖掘
+中图分类号 : U664.82；U675.9 文献标志码 : A DOI：10.19693/j.issn.1673-3185.04496 
+ 
+0    引　言
+在人工智能 、物联网等新一代信息技术的驱
+动下 ，智能船舶得到了广泛的研究与应用
+[1-3]
+。根
+据《智能船舶规范 （2025）》
+[4]
+定义 ，智能船舶一般
+指具有感知 、记忆 、思维 、学习以及行为决策能
+力等特点的船舶。智能航行作为智能船舶的核心
+功能之一 ，其相关的技术创新持续推动着船舶智
+能化水平的提升。智能航行的关键技术包括环境
+感知 、规划决策 、运动控制等
+[5]
+，其中 ，“ 智能 ”特
+征的核心体现于动态环境中的认知与决策能力 ，
+即船舶能够感知航行环境信息 ，理解并决策规划
+下一步动作。
+船舶智能航行的典型决策任务之一是自主避
+碰。智能航行系统需要获知周围船舶的位置 、航
+行状态等信息 ，判断其危险度以及与本船的会遇
+态势 ，并能按国际海上避碰规则 （COLREGs，下文
+简称 “避碰规则 ”）要求实施避碰决策和操作。
+近年来 ，船舶自主避碰决策逐渐成为国内外
+研究热点
+[6]
+。在避碰决策方面 ，李丽娜等
+[7]
+提出船
+舶 拟 人 智 能 决 策 理 论（PIDVCA） ，设 计 智 能 避 碰
+决策的自动化全流程 ，通过构建规则库与决策分
+析评价体系 ，实现了启发式知识指导下的自动推
+理。 Bakdi 等
+[8]
+基于航海实践 ，以模糊专家系统的
+形 式 构 建 了 评 估 模 型，用 以 评 估 船 舶 会 遇 情 况 。
+Park 等
+[9]
+引入概率流概念 ，在考虑船舶轨迹不确
+定 性 的 情 况 下，准 确 估 计 碰 撞 概 率，以 评 估 两 船
+之间的碰撞风险。在避碰操作方面 ，王鸿东等
+[10]
+在快速拓展随机树 （RRT）算法的基础上 ，提出虚
+拟障碍线方法以引入避碰规则约束 ，并融合速度
+障 碍 法 （ VO） 以 生 成 平 滑 的 多 船 避 碰 轨 迹 。
+Tengesdal 等
+[11]
+提 出 一 种 基 于 交 叉 熵 的 船 舶 避 碰
+概率估计方法 ，基于模型预测控制 （MPC）实现了
+避碰控制行为的优化求解。但此类传统方法多依
+赖 于 预 设 规 则， 在 面 对 长 尾 场 景 时 泛 化 能 力 欠
+缺，存在拓展性较差等缺点。为克服传统方法在
+收稿日期 : 2025– 04–30        修回日期 : 2025–07–07        网络首发时间 :  2025–09–02 09:17
+作者简介 : 刘雅琦 ，女，1999 年生 ，硕
+士
+钟琮玮 ，男，1984 年生 ，博士
+*通信作者 : 钟琮玮
+ 
+第 20 卷  第 6 期 中    国    舰    船    研    究 Vol. 20 No. 6
+2025 年 12 月 Chinese Journal of Ship Research Dec.  2025
+===== PAGE 2 =====
+.
+面对复杂环境时的性能瓶颈 ，部分工作开始应用
+深 度 强 化 学 习 等 方 法 。Shen 等
+[12]
+提 出
+基 于 深 度
+Q 学习的方法以解决多船避碰问题。关巍等
+[13]
+在
+深 度 确 定 性 策 略 梯 度（DDPG）算 法 基 础 上，基 于
+船舶领域和海事规则设计奖励函数验证了方法的
+可 行 性 。 但 目 前 深 度 强 化 学 习 方 法 多 为 黑 盒 模
+型，其决策结果缺乏可解释性。
+目前 ，大语言模型 （以下简称 “大模型 ”） 技术
+正在迅速成熟并日益成为解决上述难点的关键力
+量，让船舶具备类人思维逐步成为可能。大模型
+一般指通过海量数据训练而成 、参数量过亿的大
+型神经网络模型 ，其最开始被应用于自然语言处
+理任务中 ，并取得了突破性的卓越性能。随着参
+数 和 训 练 数 据 的 指 数 级 增 长， 以 OpenAI 的 o 系
+列 、DeepSeek-R1 等 模 型 为 代 表 的 大 模 型 取 得 了
+巨 大 成 功，产 生 了 智 能 的 涌 现，开 始 具 备 类 人 的
+思维与推理能力。将大模型应用于智能船舶中 ，
+其海量世界常识可以赋予智能航行系统更好的认
+知和理解能力 ，海量参数则可以赋予智能航行系
+统更好的推理和决策能力。同时 ，通过将推理过
+程显性化 ，可以增强模型的可解释性。
+自动驾驶汽车与船舶智能航行的任务具有相
+似 性， 这 为 大 模 型 技 术 的 跨 领 域 迁 移 提 供 了 可
+能。在汽车领域的应用中 ，大模型赋予自动驾驶
+汽车环境理解能力和行为交互能力 ，其常识和推
+理能力可以弥补传统方法模型的局限性 ，使自动
+驾驶汽车更好地面对复杂和长尾场景 ，实现比传
+统 方 法 更 优 越 的 性 能 。Chen 等
+[14]
+通 过 设 计 向 量
+编 码 器， 将 环 境 状 态 等 融 合 到 预 训 练 的 大 模 型
+中，提升了对驾驶场景的理解能力。 DriveGPT4
+[15]
+通过大模型实现可解释的端到端自动驾驶 ，能够
+解 释 车 辆 动 作 并 提 供 相 应 的 推 理 。DriveMLM
+[16]
+采 用 多 模 态 大 模 型 融 合 视 频 与 激 光 雷 达 点 云 输
+入 ， 输 出 控 制 指 令， 并 首 次 实 现 了 闭 环 验 证 。
+DriveVLM
+[17]
+将 视 觉 语 言 大 模 型 应 用 于 自 动 驾 驶
+场景 ，通过思维链 （chain of thought，CoT）的方式提
+升决策的准确性 ，并设计快慢双系统实现了车载
+平台上的部署。 AlphaDrive
+[18]
+通过将强化学习应
+用于自动驾驶大模型训练 ，引入针对路径规划任
+务 设 计 的 奖 励 模 型， 增 强 了 模 型 的 规 划 推 理 性
+能。这些技术在自动驾驶场景中的成功实践 ，为
+船 舶 智 能 航 行 系 统 的 优 化 提 供 了 重 要 参 考 。 例
+如，DriveGPT4
+[15]
+通过显性化推理过程提升可解释
+性的思路 ，可直接迁移至船舶避碰决策的可信度
+构建 ；而 AlphaDrive
+[18]
+的强化学习框架 ，亦可为船
+舶路径规划任务提供方法论借鉴。
+针对现有船舶智能航行系统多依赖预设经验
+与规则而导致的泛化能力受限 、场景适应性不足
+及决策可解释性欠缺等问题 ，本文将以开阔水域
+船舶自主避碰任务为切入点 ，围绕数据和算法两
+个方面开展大模型技术应用研究 ，拟提出一种面
+向船舶航行决策任务的大模型 ，名为 SeaPilot。首
+先 ， 基 于 船 载 自 动 识 别 系 统（ automatic identifica-
+tion system， AIS）数据挖掘船舶航行会遇场景 ，构
+建真实的船舶航行场景库。其次 ，基于该场景库
+构建适配船舶航行任务的数据集 ，并对大模型进
+行微调。通过引入递进式的推理框架 ，使大模型
+能够理解航行场景 、分析航行风险 、生成驾驶决
+策 和 规 划 航 行 轨 迹 。 最 后，通 过 仿 真 试 验，验 证
+大模型 SeaPilot 在船舶自主航行领域的可行性和
+适用性。 
+1    基于 AIS 数据的航行场景库构建
+大模型是一类典型的深度学习模型 ，需要通
+过大量数据训练以学习到更广泛的特征和模式 ，
+提高算法整体性能。在船舶自主航行领域 ，数据
+集需要依赖大规模的航行场景库来构建 ，以真实
+反映海洋环境中船舶会面临的复杂会遇情况。根
+据陈立家等
+[18]
+给出的定义 ，面向船舶自主航行的
+场景是在一定空间和时间范围内交通环境与驾驶
+行为的综合反映。本文将提出一种基于 AIS 数据
+的航行场景库构建方法。该方法从大规模 AIS 数
+据中挖掘航行会遇场景 ，来构建覆盖度广 、真实
+性高的航行场景库 ，以满足大模型训练与测试的
+数据需求。 
+1.1    会遇场景提取
+基于 AIS 数据提取航行测试场景已经成为船
+舶自主航行系统测试数据获取的重要技术手段。
+该方法不仅能有效降低测试成本 ，而且能保留场
+景 的 真 实 性 。 本 文 采 用 由 丹 麦 海 事 局 公 开 的
+AIS 数据作为场景库构建的数据来源 ，时间区间
+为 2019 年 1 月 1 日 至 2019 年 3 月 31 日 ， 区 域 覆
+盖范围为北纬 55.5°～58.0°，东经 10.3°～13.0°。
+船舶会遇场景是指船舶在海上航行时 ，在一
+定时间和空间范围内形成接近或交叉状态从而造
+成 相 遇 的 局 面
+[19]
+。 如图 1 所 示，会 遇 场 景 提 取 流
+程为 ：数据预处理 、轨迹插值 、时空交集约束判断
+和 会 遇 场 景 提 取4 个 阶 段 。 在 数 据 预 处 理 阶 段，
+对 AIS 数据进行清洗 ，包括奇异值剔除 、开阔水
+域航段提取和同船数据时间上的航段拆分。在轨
+迹插值阶段 ，采用分段 3 次 Hermite 插值方法 ，对
+每条船 AIS 数据中离散的位置 、速度等变量进行
+第 6 期 刘雅琦等 ：面向船舶航行决策任务的大模型技术应用研究 91
+===== PAGE 3 =====
+.
+时间维度上的插值处理 ，生成连续的时间序列数
+据，从而
+获取每条船的连续航迹。在时空交集约
+束判断阶段 ，对可能出现会遇场景的航行片段进
+行 筛 选 。 首 先， 对 插 值 获 得 的 每 条 船 的 航 迹， 以
+固 定 时 间 间 隔10 min 进 行 时 间 切 片；然 后，分 别
+以每条船为中心 ，提取出当前时刻下距其 6 n mile
+范围内的其他船舶 ，从而筛选出存在时空交集的
+场景 O。
+O = fO1; O2; :::;ONg 2 RN5 (1)
+Oi = [Lati; Loni; S OGi;COGi; MMS I i]
+O1 Oi⩾2
+式 中， ， 分 别 代
+表场景中每条船的纬度 、经度 、对地航速 、对地
+航向和水上移动业务标识码 （maritime mobile ser-
+vice identity， MMSI） ， 为 本
+船 状 态， 为 场 景
+中其他船舶信息。场景信息包含每条船的经度 、
+纬 度、 对 地 航 速、 对 地 航 向、MMSI 码 等 参 数 信
+息。此外 ，还保留本船的历史路径点与未来路径
+点以构建后续的专家轨迹集。在会遇场景提取阶
+段，进一步对存在时空交集的场景判断其危险度
+和会遇态势类别。
+ 
+ 
+Y
+O X
+Y
+Y
+O X
+t
+O X
+数据预处理 轨迹插值 时空交集约束判断 会遇场景提取
+图 1　会遇场景提取流程示意图
+Fig. 1    Schematic diagrams of the encounter scenario extraction process
+ 
+ 
+1.2    航行场景库构建
+数据分布的合理性会显著影响模型性能。本
+文根据危险度和会遇态势类别特征 ，在所提取出
+的场景中进行采样 ，实现场景库的平衡构建。
+危险度特征方面 ，为平衡场景库分布 ，将有碰
+撞 风 险 场 景 和 无 碰 撞 风 险 场 景 的 采 样 比 例 设 为
+1:1， 以 提
+高 模 型 对 危 险 场 景 的 敏 感 性 和 泛 化 能
+力。其中危险度特征以两船会遇时的最近会遇距
+离 （DCPA） 和 最 近 会 遇 时 间（TCPA） 衡 量 。 通 常
+认 为 ， 当 DCPA 小 于 安 全 会 遇 距 离， TCPA 大 于
+0 且绝对值较小时 ，两船存在碰撞危险。根据驾
+驶实践
+[20]
+，碰撞风险场景的筛选约束设置为 ：安全
+会遇距离为 0.5 n mile，时间阈值为 20 min。
+会遇态势类别方面 ，丁志国等
+[21]
+在避碰规则
+基 础 上，根 据 航 向 差 及 相 对 航 速 等 因 素，将 会 遇
+局面细分为 12 类，如表 1 所示。
+ϕt Vt
+ϕ0 V0
+表 1 中 HO 代表
+对遇场景 、CR 代表交叉相遇
+场景 、OT 为追越场景 、 为目标船航向 、 为目
+标船航速 、 为本船航向 、 为本船航速 、q 为目
+标船舷角。本船与目标船关系如 图 2 所示。会遇
+态 势 情 况 分 类 如图 3 所 示， 展 示 了 12 类 会 遇 局
+面，图 中 橙 色 箭 头 代 表 本 船，灰 色 箭 头 代 表 目 标
+船，箭 头 方 向 表 示 航 向，箭 头 长 度 表 示 航 速 。 根
+据统计分析 ，基于本文 AIS 数据建立的场景库中
+会遇态势分布如 图 4 所示。
+基于上述危险度采样比例和实际会遇态势分
+布 ， 对 1.1 节 中 的 会 遇 场 景 进 行 采 样 处 理， 获 得
+1 万张场景数据组成航行场景库 ，用于后续数据
+集构建。
+ 
+ 
+表 1    航行会遇态势分类表
+[21]
+Table 1    Navigation encounter situations classification
+[21]
+序号 目标船方位 类别 舷角q ϕt  ϕ0)航向角差值( Vt; V0)航速(
+1
+船首
+HO π=80～ 7π=8～9π=8 任意
+2 HO 15π=8～0 7π=8～9π=8 任意
+3 CR
+15π=8 π=8～
+9π=8～13π=8 任意
+4 OT 13π=8～3π=8 Vt < V0
+5 CR 3π=8～7π=8 任意
+6
+右舷正横前
+OT
+π=8 π=2～
+π～2π V t < V0
+7 CR π～2π 任意
+8 右舷正横后 CR π=2～5π=8 3π=2～2π 任意
+9 船尾 OT 5π=8～11π=8 3π=2～π=2 V t > V0
+10 左舷正横后 CR 11π=8～3π=2 0～π=2 任意
+11
+左舷正横前
+OT
+3π=2～15π=8
+0～π V t < V0
+12 CR 0～π 任意
+ 
+ 
+ 
+N
+V0
+q
+目标船 本船
+ϕt
+Vt
+ϕ0
+图 2　本船与目标船关系示意图
+Fig. 2    Schematic  diagram  of  the  relationship  between  own  ship
+and target ship 
+92 “大模型驱动的舰船人工智能 ”专题 2025 年
+===== PAGE 4 =====
+.
+2    面向船舶航行决策任务的大模型
+框架设计
+ 
+2.1    框架描述
+本 文 提 出 的 面 向 船 舶 航 行 决 策 任 务 的 大 模
+型，命名
+为 SeaPilot，其框架如 图 5 所示。首先 ，获
+取本船状态及附近海域范围内的其他船舶信息 ，
+构 成 场 景 状 态 向 量，并 输 入 场 景−指 令 映 射 模 块
+生成相应指令。其次 ，引入基于多轮交互式的层
+次 推 理 与 规 划 思 路， 依 次 进 行 认 知、 分 析、 决 策
+3 阶段的大模型推理 ，并输出阶段性的航行问答
+结 果 。 最 后，结 合 上 述 推 理 过 程，大 模 型 将 进 行
+船 舶 的 下 一 步 操 作 输 出， 内 容 包 括 驾 驶 动 作 和
+轨迹。 
+2.2    场景−指令映射模块
+经验丰富的船长会关注海上的动态变化 ，保
+持瞭望 ，以对碰撞危险作出充分的估计。大模型
+同样需要获取环境感知信息以作出判断。在船舶
+智能航行系统中 ，感知部分的输出通常是一组包
+含 各 目 标 信 息 的 数 组， 难 以 直 接 被 大 模 型 所 理
+解。为此 ，SeaPilot 通过场景 −指令映射模块将向
+量形式的场景信息转化为大模型可直接理解的语
+言描述 ，以实现数据与大模型的有效对接。每次
+训 练 或 推 理 时，场 景−指 令 映 射 模 块 使 用 结 构 化
+文 字 模 板， 将 上 文 所 构 建 场 景 库 中 的 单 个 场 景
+O 作为输入 ，把场景信息填入至模板 ，生成语言描
+述 指 令 。 在 场 景−指 令 映 射 模 块 中，为 减 少 在 简
+单数值计算上的推理 ，会将相对距离 、相对方位 、
+航 向 差、 最 近 会 遇 距 离（DCPA） 、最 近 会 遇 时 间
+（TCPA）等可直接通过公式计算的信息一同编入
+指令中。通过完整的航行场景语言描述 ，为大模
+型提供可解释的推理基础。 
+2.3    多轮分层推理
+本文模仿人类驾驶船舶时的思考过程 ，基于
+多轮对话方式设计分层推理规划框架 ，由浅入深
+逐步开展认知 、分析 、决策 3 个环节的推理 ，从而
+根据推理结果 ，规划未来的驾驶动作与轨迹。 
+2.3.1    认知、分析与决策
+在认知阶段 ，SeaPilot 将识别指令中的已知信
+ 
+(6) OT
+15π
+π
+π
+8 8
+2
+3π
+2
+11π
+8
+5π
+8
+(1) HO (2) HO (3) CR (4) OT (5) CR
+(7) CR
+(8) CR(10) CR
+(11) OT(12) CR
+(9) OT
+目标船
+本船
+船首
+左舷
+正横前
+正横前
+左舷正横后 右舷正横后
+船尾
+右舷
+图 3　会遇态势情况分类示意图
+Fig. 3    Schematic diagram of classification of encounter situations
+ 
+1 类
+, 5%
+2 类, 33%
+3 类, 5%
+5 类, 3%7 类, 4%
+8 类, 2%
+10 类, 2%
+12 类, 8%
+4 类, 8%
+6 类, 4%
+9 类, 18%
+11 类, 8%
+HO
+对遇
+38%
+CR
+交叉相遇
+23%
+OT
+追越
+39%
+图 4　会遇态势类别分布
+Fig. 4    Distribution of encounter scenario situation categories
+第 6 期 刘雅琦等 ：面向船舶航行决策任务的大模型技术应用研究 93
+===== PAGE 5 =====
+.
+息，完成
+基础场景信息的提取与描述。该阶段设
+计的 “问题 ”包括对本船的位置 、航速 、周围船舶
+的数量等要素的询问 ，如“我现在在哪个位置 ？”
+“我正横前侧有几艘船 ？” 等。此阶段的目标是
+使 SeaPilot 能够学会识别并利用指令中的关键信
+息，为后续分析与决策阶段的推理奠定基础。
+在分析阶段 ，SeaPilot 基于认知阶段提取的场
+景信息 ，将关键对象与场景语言描述信息进行整
+合 总 结，形 成 对 场 景 的 全 面 分 析 与 理 解，并 对 当
+前航行局面进行风险评估。 “问题 ”包括对关键
+他船信息的询问 、会遇风险的识别 ，预测关键他
+船对本船的潜在影响等 ，如“我的后方有没有船 ？
+如果有的话 ，它的速度比我快还是比我慢 ？”“ 我
+现在有没有对遇风险 ？”“ 是否有船舶正在进入
+本船安全半径 （0.5 n mile）？” 等。 SeaPilot 会结合
+避 碰 规 则，分 析 当 前 场 景 信 息，并 给 出 相 应 的 结
+论和理由。此阶段使 SeaPilot 具备了对航行场景
+进行全面分析的能力。
+在决策阶段 ，大模型将综合分析阶段输出的
+风 险 评 估 与 局 面 判 定 结 果， 生 成 安 全 的 行 动 决
+策。如果决策需依据避碰规则 ，SeaPilot 会在理由
+中指明具体的条款。以某场景中判断是否适合打
+右 舵 为 例， SeaPilot 将 输 出 结 论： “ 存 在 碰 撞 风
+险。第 3 艘船 DCPA 仅 0.3 n mile， 构成追越局面
+（规则第 13 条）， 右转可能违反避碰规则 ，建议保
+持航向并密切观察 ，必要时通过 VHF 沟通协调避
+让”，同时输出详细理由。
+认知−分析−决策 3 段中每个阶段的输出将会
+作为下个阶段的输入。逐步推理的架构设计确保
+了逻辑连贯 、规则一致 ，使得推理过程可追溯 ，为
+最终决策提供了完整的解释性证据链。每轮推理
+输出的理由部分则能够增强自主航行决策的透明
+性、可信度 ，增强了本方法的可解释性。 
+2.3.2    驾驶动作生成与轨迹规划
+SeaPilot 不仅能提供航行场景分析咨询 ，更可
+深度融入智能航行系统的核心环节 ，具备直接承
+载对下一步驾驶动作和轨迹进行规划的关键功能。
+首先 ，SeaPilot 将分别进行方向指令和速度指令的
+输出 ，生成下一步的驾驶动作 A，其定义如下 ：
+A = fS teer; S peedg (2)
+S teer
+S peed
+式中 ： 为方向指令 ，可选项包含左舵 、保向 、
+右 舵 ； 为 速 度 指 令， 可 选 项 包 含 加 速、 保
+速、减速
+。
+然后，SeaPilot 将基于上述决策，规划未来 5 min
+的轨迹路径点集 W。点集坐标系以本船当前位置
+为原点 ，航向为 X 轴正方向 ，W 定义如下 ：
+W = fw1; w2; :::;w5g; wi = (xi; yi) (3)
+以预设时间间隔 1 min 描述本船在未来 5 min
+内的轨迹。驾驶动作是对转向 、加减速的分类决
+策，实际
+转向 、加减速的幅度则可体现于轨迹中。
+如，当 遇 见 紧 迫 危 险 时，会 倾 向 于 执 行 更 大 幅 度
+的转向操作 ，规划一条曲率更大的未来轨迹。
+通 过 结 构 化 的 驾 驶 动 作 指 令 和 轨 迹 输 出，
+SeaPilot 的结果可以直接嵌入到智能航行系统的
+“感知−规划−控制 ”环中 ，为后续的控制模块提供
+执行依据。 SeaPilot 可以作为智能船舶的大脑 ，负
+责风险感知 、人机交互以及指令规划。后端的控
+制 模 块 则 作 为 智 能 船 舶 的 小 脑， 负 责 指 令 的 执
+行，进行航行操纵控制。 
+2.4    数据集生成
+数据是赋予大模型能力的关键 ，尤其是在大
+模型适配新任务场景时 ，需构建与任务目标相匹
+配的高质量数据集。本文面向船舶智能航行决策
+任 务 需 求， 基 于 从 AIS 中 挖 掘 的 航 行 场 景 库， 构
+ 
+场景信息
+场景示例
+“我现在航速是多少
+?”
+…
+“我正横前侧有几艘船?”
+大模型 LLM
+(基于 Qwen 2.5 7B) LoRA
+“我现在有没有对遇风险?”
+…
+“现在我最需要关注的船是
+哪一艘?”
+“我接下来要怎么做?”
+…
+“我想打右舵, 未来会遇到
+风险吗?”
+请根据上述的场景描述与
+决策判断，规划下一时刻
+的轨迹
+认知
+结论: 你现在航速是 9.3
+理由: 根据提供数据, 本
+船当前航速为
+结论: 存在碰撞风险, 第
+则第 14 条)
+结论: 
+您在第 2 艘船的
+对遇局面中需共同右转
+避让
+理由: 存在对遇碰撞风
+险, 需执行避碰操纵…
+驾驶动作:
+方向 速度
+轨迹规划:
+分析 决策
+…
+…… … … …
+… … …
+2艘船构成对遇局面 (规kn
+ 9.3 kn 理由: 第2艘船 DCPA 小
+附近共有 3 艘船, 信息如下:
+的驾驶动作和未来5 min
+于 0.5 n mile、TCPA…
+场景−
+指令
+映射
+模块
+(Lat0, Lon0, SOG0, COG0, MMSI0),
+(Lat1, Lon1, SOG1, COG1, MMSI1),
+…
+(Latn, Lonn, SOGn, COGn, MMSIn),
+“此时, 本船的纬度是 56°…
+第 1 艘船, 纬度是 56.132 8°…
+第 2 艘船, 纬度是 56.149 3°…”
+图 5　面向船舶航行决策任务的大模型框架图
+Fig. 5    Architecture of the large language model for ship navigation decision-making
+94 “大模型驱动的舰船人工智能 ”专题 2025 年
+===== PAGE 6 =====
+.
+建了适用大模型训练测试的数据集 ，包含问答数
+据集生成和专家轨迹集筛选 2 步。 
+2.4.1    
+问答数据集生成
+文献 [22] 指出 ，当前以 ChatGPT 为代表的大
+模型在标注任务中的性能已经优于众包工人和训
+练有素的标注员。 DeepSeek-R1-671B 是深度求索
+公司所推出的超大规模通用大语言模型 ，具备卓
+越的深度推理能力 ，本文选用该模型实现问答数
+据集标签的生成。首先 ，针对认知 、分析和决策
+3 个阶段分别构建问题集。为避免大模型对固定
+的问题句式产生过拟合 ，每组问题集需包含同一
+问题的多种同义表达。例如 ，针对 “最近船舶信
+息”这一问题 ，问题集中包含 “距离本船最近的船
+还有多少海里 ？”“ 此刻离我最近的船和我相距
+多 远？ ”等 多 种 表 达 方 式 。 随 后， 如 图 6 所 示，
+从 各 阶 段 问 题 集 中 随 机 抽 取 问 题， 结 合 场 景−指
+令映射模块生成的场景语言描述与避碰规则 ，通
+过设计的提示词工程批量生成问答数据集标签。
+标签以 JSON 形式输出 ，字段包含结论与理由。
+除大模型自动生成外 ，人工标注员也可介入
+标注验证 ，或凭借领域经验直接完成问答数据集
+标签的编写。同时 ，其他适用区域性交通规则可
+通过检索增强生成 （retrieval-augmented generation，
+RAG）等方式集成到标签的生成过程中。
+ 
+ 
+(Lat0, Lon0, SOG0, COG0, MMSI0),
+(Lat1, Lon1, SOG1, COG1, MMSI1),
+…
+(Latn, Lonn, SOGn, COGn, MMSIn),
+DeepSeek-R1 671B
+API
+场景库
+阶段问题设计 同义表达生成
+问题库
+问答数据集生成
+问答数据集标签
+我们附近共有 2 条船, 信息如下:场景−指令
+映射模块
+{
+"conclusion": 结论
+"reason": 理由
+}
+“此时, 本船的纬度是 56.15°…
+第 1 艘船, 纬度是 56.141 9°, 经…
+第 2 艘船, 纬度是 56.129 3°, 经…”
+图 6　问答数据集生成流程图
+Fig. 6    Flowchart for QA dataset generation
+ 
+ 
+2.4.2    专家轨迹集筛选
+本文中轨迹规划功能在训练阶段的监督信号
+由真实航行数据中本船的未来位置生成 ，无须依
+赖人工标注。具体而言 ，模型以历史时间段内的
+本船位置 、航速 、航向等状态数据和先前的阶段
+推理结果为输入 ，以未来对应时刻点的实际位置
+作为监督信号进行训练 ，实现对未来轨迹的规划
+输 出 。 这 不 仅 降 低 了 数 据 标 注 的 人 力 与 时 间 成
+本，还使
+得模型能够充分学习真实航行场景的经
+验，生成更贴合实际航行规律的未来轨迹。
+DeepSeek 生成的决策并不一定与实际轨迹动
+作相符 ，若直接使用场景库中全部数据进行模型
+训 练，则 可 能 会 导 致 标 签 歧 义 问 题 。 为 此，本 文
+参 考 拒 绝 采 样 微 调（rejection sampling fine-tuning,
+RFT）思想 ，设计了专家轨迹筛选机制。专家轨迹
+筛选机制是指 ：将本船未来一段时间内所执行的
+驾驶动作与大模型根据避碰规则所生成的驾驶动
+作 进 行 对 比，仅 当 动 作 一 致 时，才 认 为 大 模 型 输
+出符合人类驾驶意图 ，且判定该场景的未来轨迹
+是满足规则合规性的专家轨迹 ，具体筛选过程如
+图 7 所示。
+以预设时间间隔 1 min 提取本船未来轨迹的
+路径点集 P，并判断其实际执行的方向动作。将
+经纬度路径点集转换到以本船当前位置为原点 ，
+航向方向为 X 轴正方向 ，船左舷侧为 Y 轴正方向
+P = fpigi=0;:::;n pi = (xi; yi)
+的局部坐标系下。设经过转换后 ，获得路径点集
+，其中 。将二维平面路径点
+扩展到三维 （取 z 为 0）
+，求
+∑n1
+i=1
+(( pi  pi1)  ( pi+1  pi))z (4)
+()z
+n = 5
+式中 ， 表示取 z 分量
+。若结果为正且大于一定
+阈值则表示此段轨迹为左转 ，结果为负且其绝对
+值大于一定阈值则表示此段轨迹为右转 ，否则为
+保向。速度动作直接通过未来一段时间内航速序
+列的变化来判断。计算时 ，选 。取本船局部
+坐标系下的未来 5 min 路径点为每个场景的专家
+轨 迹，将 通 过 筛 选 的 轨 迹 共 同 构 成 专 家 轨 迹 集 。
+专家轨迹集中的数值化路径点将被映射为结构化
+语言标签 ，以支持自回归生成。 
+2.5    微　调
+为应对船舶有限算力环境下对稳定推理服务
+的 需 求， 本 文 选 用 通 义 千 问 的Qwen2.5-7B 作 为
+SeaPilot 中的核心推理模型 ，实现本地化部署。该
+模型为通义千问 LLM 截止 2025 年 3 月的最新版
+本，逻辑推理能力与结构化处理能力得到了增强。
+目前 ，多种微调策略已被应用于大模型
+[23]
+，如
+Prompt  Tuning
+[24]
+， 低 秩 适 配 （ low-rank  adaptation，
+LoRA）
+[25]
+等 。 考 虑 到 部 署 成 本 和 微 调 效 果 的 平
+衡，本文选用基于 LoRA
+[25]
+的微调方法。 LoRA 的
+第 6 期 刘雅琦等 ：面向船舶航行决策任务的大模型技术应用研究 95
+===== PAGE 7 =====
+.
+核心思想是通过低秩矩阵分解对模型参数进行增
+量更新。为每个场景组合场景语言描述 、问答数
+据集和专家轨迹集 ，以 ShareGPT 的格
+式构建数据
+集。将可训练的 LoRA 模块集成至大模型中 ，基
+于前文构建的数据集对大模型进行微调训练。相
+比千亿级参数模型 （如 DeepSeek-R1-671B）高昂的
+部 署 成 本， 微 调 后 的SeaPilot 在 消 费 级 硬 件 上 即
+可实现高效部署 ，在推理性能与部署成本之间实
+现了平衡。 
+3    试验与分析
+ 
+3.1    试验设置
+为验证本文方法的有效性 ，基于所构建的数
+据集开展航行场景问答试验和驾驶动作决策与轨
+迹规划试验 ，并进行定性分析与定量对比。场景
+中有 6 346 个场景被判定为专家轨迹 ，并据此构建
+为 ShareGPT 格 式 的 数 据 集 。 数 据 集 以7.5:1:1.5
+的比例划分为训练集 、验证集和测试集。
+本 文 训 练 阶 段 基 于LLaMa-Factory 框 架 ， 使
+用 LoRA 微调 ，选用 AdamW 优化器 ，学习率使用
+cosine 策 略，初 始 学 习 率 设 置 为5×10
+−5
+，批 大 小 为
+2，轮次为 3 轮。推理测试阶段基于 vLLM 框架。
+试 验 环 境 采 用 AMD  EPYC  9554处 理 器 与 单 张
+NVIDIA RTX 6000 Ada 显卡 ，运行于 Ubuntu 22.04
+LTS 操作系统 ，Python 版本 3.10。 
+3.2    航行场景问答试验
+为验证本文所提出方法在航行场景问答任务
+中的适用性 ，基于问答数据测试集开展航行场景
+问答试验。
+在图 8 所示的场景 1 中，本船正在向南行驶 ，
+并与一艘向北行驶的船形成了对遇局面。 SeaPi-
+lot 准确识别到了第 2 艘船舶的碰撞风险 ，并明确
+其 为 对 遇 局 面 。 在 引 导 询 问 本 船 是 否 可 以 减 速
+时，SeaPilot 给出了优先向右转的建议。
+在图 9 所 示 的 场 景2 中，本 船 正 在 向 西 北 方
+向行驶。 SeaPilot 能够识别到有船正在进入本船
+的安全半径 ，并列出了详细的理由。在引导询问
+本船是否是让路船时 ，SeaPilot 根据避碰规则 ，依
+次 判 断 场 景 内 各 个 船 只 与 本 船 所 形 成 的 会 遇 局
+面，最终确定了本船的避让责任。
+表 2 为 航 行 问 答 试 验 指 标 对 比 表， BLEU-
+ 
+场景库
+场景−指令
+映射模块
+方向: 右舵
+速度: 减速
+接受
+本船实际轨迹
+本船
+实际轨迹
+《避碰规则》 专家轨迹集生成
+对比
+DeepSeek-R1 671B
+API(Lat0, Lon0, SOG0, COG0, MMSI0),
+…
+场景库
+场景−指令
+映射模块
+方向: 右舵
+速度: 减速
+舍弃
+《避碰规则》
+对比
+DeepSeek-R1 671B
+API(Lat0, Lon0, SOG0, COG0, MMSI0),
+…
+方向与速度动作判别 方向与速度动作判别
+图 7　专家轨迹集筛选流程图
+Fig. 7    Flowchart for screening expert trajectory dataset
+ 
+(b) 
+场景示例 1 问答结果
+55.875
+55.850
+55.825
+55.800
+55.775
+55.750
+55.725
+55.700
+12.60 12.65
+12.70 12.8012.75
+(a) 场景示例 1
+本船
+其他船
+①
+②
+③④
+建议优先向右转向，可结合减速以增强避碰
+效果
+经度/(°)
+纬度/(°)
+理由：根据避碰规则第 14 条对遇局面，双方应右转。
+减速虽非规则强制但可辅助避碰。当前第 2 艘船
+TCPA 仅 9.7 min 且 DCPA过小，减速可降低相对速度
+并为转向争取时间。但需注意规则第 8 条要求行动应
+充分、及早，优先右转更符合规则要求。
+我现在右舷侧有船吗
+?
+当前右舷侧没有船舶。
+理由：根据提供的船舶方位信息，右舷侧通常指方位
+在 0°
+（船首）到 180 °（船尾）的右侧区域。第 2 艘船
+方位 355.1° 接近船首左侧（左舷侧），其余 3 艘方位
+均超过 180° 位于左舷侧船尾方向。所有船舶均不在右
+舷侧范围内。
+我现在有没有会遇风险
+? 有的话是哪一类?
+理由：根据避碰规则第 7 
+条（碰撞危险），第 2 艘
+船 DCPA = 0.3 n mile （<1 n mile）且 TCPA = +9.7 min
+（接近中），构成碰撞危险。其方位 355.1°（接近正
+前方）与本船航向差 179.3°，属于对遇局面（规则第
+14 条）。其他船舶 TCPA 为负，已过最近点。
+存在会遇风险，第 2 艘船构成对遇局面下
+的碰撞危险。
+ 我需要减速吗
+?
+图 8　场景示例 1 问答试验结果图
+Fig. 8    Experimental results  diagram
+ of  QA  experiment  for  Sce-
+nario 1
+96 “大模型驱动的舰船人工智能 ”专题 2025 年
+===== PAGE 8 =====
+.
+4 与 Rouge 为 评
+估 文 本 生 成 任 务 性 能 的 重 要 指
+标。从表中可以看出 ，通过基于本文构建的航行
+数 据 集 进 行 微 调， BLEU-4 指 标 从 34.95 提 升 至
+52.57， Rouge-L 指 标 从 44.00 提 升 至 53.89。 这 验
+证了本文方法对领域数据的对齐效果 ，即微调增
+强了模型对于航行场景的理解能力。
+ 
+ 
+表 2    航行问答试验指标对比表
+Table 2    Comparision of QA Experiments
+方法 BLEU-4 Rouge-1 Rouge-2 Rouge-L
+Qwen2.5（微调前） 34.95 47.57 29.87 44.00
+本文方法 52.57 60.00 41.05 53.89
+  
+3.3    驾驶动作决策与轨迹规划试验
+为验证本文所提出方法在船舶自主航行决策
+与规划任务中的适用性 ，基于专家轨迹测试集开
+展驾驶动作决策与轨迹规划试验。
+测 试 场 景 展 示 如图 10 所 示
+。 在 场 景 示 例
+3 中，本船的船首左侧有一艘船与本船形成对遇
+局 面，SeaPilot 根 据 避 碰 规 则 第14 条 对 遇 条 款 给
+出了右舵避让的动作决策。在场景示例 4 中，本
+船 正 横 前 侧 没 有 船 舶， 后 方 有 多 艘 船 舶， SeaPi-
+lot 判 断 出 本 船 为 被 追 越 船 ， 根 据 避 碰 规 则 第
+13 条 追 越 条 款 应 当 保 持 航 向 和 航 速 。 在 场 景 示
+例 5 中，本船右前方有一来船 ，SeaPilot 判断出此
+时应当向左避让。
+图 10 的场景示例图中 ，红色轨迹线为当前时
+刻 向 后5 min 本 船 的 真 实 轨 迹，青 色 轨 迹 线 为 当
+前 时 刻SeaPilot 所 规 划 出 的 轨 迹， 通 过 对 比 可 以
+发现 ，SeaPilot 所规划的轨迹与本船实际轨迹有较
+高 的 相 似 度， 这 表 明SeaPilot 在 短 时 局 部 规 划 任
+务上具有较高精度。 SeaPilot 所展现出的轨迹规
+划 能 力，是 在 真 实 航 行 数 据 上 训 练 的 结 果，可 以
+推 断 SeaPilot 已 经 有 效 地 学 习 到 了 真 实 航 行 场
+景中的驾驶动作决策经验 ，并推广到了多类型场
+景中。
+本文进行了驾驶动作决策分类精度与轨迹规
+划精度的定量评估 ，使用 F1 分数作为驾驶动作决
+策 分 类 精 度 的 指 标 。F1 分 数 是 一 种 评 价 精 确 度
+和召回率的综合指标 ，为精确率和召回率的加权
+平均值。驾驶动作决策是 1 个多分类问题 ，方向
+动 作 有 左 舵、保 向 和 右 舵3 个 类 别，速 度 动 作 有
+加 速、保 速、减 速 3 个 类 别 。 如表 3 所 示，SeaPi-
+lot 在驾驶动作决策任务中表现出较好的性能 ，方
+向动作分类的 F1 分数达到 0.916 0，速度动作则达
+到 0.822 5。表中 “是否采用层次推理 ”一项 ，指是
+否 在 驾 驶 动 作 和 轨 迹 生 成 前 首 先 进 行 认 知、 分
+析、决 策 3 阶 段 的 推 理，并 基 于 推 理 的 阶 段 性 成
+果，再进行驾驶动作决策。
+本 文 使 用L2 指 标 评 估 轨 迹 规 划 的 误 差 。 对
+每个时间点 ，计算真实轨迹点与规划轨迹点之间
+的 L2 距 离， 即 为 规 划 轨 迹 相 对 于 真 实 轨 迹 的 误
+差。如 表 4 所示 ，分别计算对比 1，2 和 5 min 长的
+轨 迹 段 误 差，SeaPilot 的 轨 迹 规 划 误 差 均 为10 m
+以下。这表明本文方法能够充分学习真实航行场
+景 的 经 验 ， 生 成 更 贴 合 实 际 航 行 规 律 的 未 来
+轨迹。
+表 3 和表 4 的 消 融 试 验 对 比 表 明，通 过 引 入
+多轮层次推理框架 ，模型能够对航行场景进行全
+面分析与理解 ，显著提高后续驾驶动作决策任务
+的分类精度 ，减小规划轨迹与真实轨迹之间的误
+差，证明了本文方法的有效性。
+针对航行决策规划的时效性需求 ，对算法耗时
+ 
+56.14
+56.12
+56.10
+56.08
+56.06
+56.04
+56.02
+12.525 12.550
+12.575 12.600 12.70012.65012.625 12.675
+(a) 场景示例 2
+本船
+其他船
+①
+②
+⑥
+③
+⑦
+⑤
+④
+经度/(°)
+纬度/(°)
+(b) 
+场景示例 2 问答结果
+我现在航速多少
+?
+我是让路船吗 ?
+当前主要相遇场景下，本船不承担让路义务，
+但需按避碰规则第 14 
+条采取右转避碰行动。
+理由: 用户询问当前航速, 根据提供的本船信息, 航速
+明确为 12.0 kn。数据来源明确且无歧义。
+您当前航速为 12.0 kn。
+是否有船舶正在进入本船安全半径（0.5 n mile）?
+理由: 根据避碰规则第 7 条碰撞危险判断, 检查
+DCPA<0.5 n mile 且 TCPA>0 的船舶。第1 艘
+DCPA=0.4 n mile/TCPA=9.4 min, 第 2 艘
+DCPA=0.4 n mile/TCPA=2.1 min, 均满足入侵安
+全半径条件。第 6 艘 DCPA
+=0.7 n mile 超过阈
+值, 第 4 艘 TCPA 负值已过最近点。
+理由: 根据理由: 根据避碰规则第7条碰撞危险判断, 检
+查规则 14 （对遇）和 15（交叉相遇）, 第 1，2，6 艘
+船与本船航向差接近 180 °（对遇）, 需各自右转, 无明
+确让路船。第 4 艘属追越, 对方为让路船（规则 13）。
+其余船舶不构成紧迫危险。
+是，第 1，2 艘船正在进入安全半径。
+图 9　场景示例 2 问答试验结果图
+Fig. 9    Experimental results  diagram
+ of  QA  experiment  for  Sce-
+nario 2
+第 6 期 刘雅琦等 ：面向船舶航行决策任务的大模型技术应用研究 97
+===== PAGE 9 =====
+.
+进行了测试分析。在本文试验环境下 ，原始模型单
+帧平均耗时为 2.353 s，采用 INT4 量
+化技术
+[26]
+后，平
+均耗时降至 1.058 s。虽能满足航行决策问答交互需
+求，但距离轨迹规划所需的实时性标准 （<0.1 s）仍
+存在一定差距。为满足时效性需求 ，后续可考虑应
+用 快 慢 双 系 统 框 架
+[17]
+。 大 模 型 方 法 作 为 慢 系 统，
+输出高层次决策与轨迹 ，传统规划方法作为快系
+统 ， 对 大 模 型 方 法 输 出 的 轨 迹 进 行 高 频 实 时 优
+化，共同实现高效智能的航行决策与轨迹规划。 
+4    结　语
+本文提出一种名为 SeaPilot 的面向船舶航行
+决 策 任 务 的 大 模 型 。 通 过 引 入 多 轮 分 层 推 理，
+SeaPilot 能 够 实 现 对 航 行 场 景 的 理 解、 分 析 与 决
+ 
+①
+②
+6 1
+0
+0 0.5
+4
+2
+0
+−2
+−4
+−6
+10.0 7.5 5.0 2.5 −2.5 −5.0
+−5.0
+1
+0
+0 0.5−5.0
+1
+0
+0 0.5−5.0
+−7.5 −10.00
+横向位置/km
+(a) 场景示例3
+纵向位置/km
+真实轨迹
+规划轨迹
+本船
+其他船
+真实轨迹
+规划轨迹
+本船
+其他船
+(b) 场景示例 3 驾驶动作决策与轨迹规划结果
+方向: 右舵, 
+速度: 保速, 
+(d) 场景示例 4 驾驶动作决策与轨迹规划结果
+方向: 保向, 
+速度: 保速, 
+① ③
+②
+①
+③
+②
+④
+10.0
+7.5
+5.0
+2.5
+0
+−2.5
+−7.5
+−10.0
+15 10 5 −5 −10 −150
+横向位置/km
+(c) 场景示例4
+纵向位置/km
+真实轨迹
+规划轨迹
+本船
+其他船
+10.0
+7.5
+5.0
+2.5
+0
+−2.5
+−7.5
+−10.0
+15 10 5 −5 −10 −150
+横向位置/km
+(e) 场景示例5
+纵向位置/km
+(f) 场景示例 5 驾驶动作决策与轨迹规划结果
+方向: 左舵, 
+速度: 保速, 
+轨迹: [[0.005 −0.000], [0.291 −0.005], 
+轨迹: [[0.006 −0.000], [0.379 −0.000], 
+[0.578 −0.017], [0.865 −0.037], 
+理由：依据避碰规则第 14 条对遇条款, 第 1 艘船与本船航向
+差 181.4° 构成对遇局面， 应采取右舵避让。保速可维持舵效
+并避免变速带来的态势误判。第 2 艘船 DCPA 安全无需立即
+行动。
+理由： 根据避碰规则第 8 条 （ 避碰行动）和第 17 条（被追越
+船义务），第 4 艘船（DCPA = 0.5 n mile，TCPA = 12.9 min) 
+位于左后方接近同向, 构成追越关系（避碰规则第 13 条）, 本
+船作为被追越船应保向保速。第 2 艘船（DCPA = 0.7 n mile）
+在右后方, 保向可维持航路可预测性。减速可能造成多船动态
+复杂化，保速更符合规则要求。
+ [0.753 −0.001], [1.127 −0.000], 
+轨迹： [[0.004 −0.000], [0.264 −0.003], 
+[0.516 −0.011], [0.763 −0.023], 
+理由：第 3 艘船 DCPA 仅 0.3 n mile 且 TCPA 仅 7 min，构
+左舵使本船向左转， 增大与右前方来船的 DCPA。减速可
+延长 TCPA 并降低碰撞动能。
+ [1.501 −0.003]]
+[1.006 −0.039]]
+[1.154 −0.063]]
+成紧迫危险。根据避碰规则第8和16
+条，应早采取大幅转向。
+图 10　驾驶动作决策与轨迹规划试验结果图
+Fig. 10    Experimental results diagram of driving action decision-making and trajectory planning experiment
+ 
+表 3    驾驶动作决策分类精度
+Table 3    Accuracy of driving action decision classification
+方法 是否采用层次推理
+F1↑
+方向 速度
+Qwen（微调前） × 0.485 3 0.504 2
+本文方法 × 0.703 8 0.541 0
+本文方法 √ 0.916 0 0.822 5
+ 
+表 4    轨迹规划误差
+Table 4    Error of trajectory planning
+方法 是否采用层次推理
+L2↓/m
+1 min 2 min 5 min
+Qwen（微调前） × 180.5 293.5 639.2
+本文方法 × 2.3 6.3 22.4
+本文方法 √ 1.0 1.7 8.0
+98 “大模型驱动的舰船人工智能 ”专题 2025 年
+===== PAGE 10 =====
+.
+策，规划
+出合理的驾驶动作与航行轨迹。通过构
+建开阔水域数据集并进行试验 ，验证了所提方法
+的有效性 ，为智能船舶的发展提供了新的技术路
+径 和 解 决 方 案 。 但 本 文 方 法 仍 存 在 一 定 的 局 限
+性，如实时性不足 、方法依赖于训练数据分布等
+问题。
+面向实船应用 ，未来还需进一步探索 ：一是多
+模态感知增强 ，通过引入视频 、雷达 、VHF、电子
+海图 、油水资源状态等多源输入 ，考虑风浪流干
+扰等环境要素 ，为大模型提供更全面 、更准确的
+信息 ，使其能够学习到航行场景中更丰富 、更深
+入 的 知 识 与 规 律， 进 一 步 提 升 系 统 的 整 体 性 能；
+二是构建闭环验证 ，将大模型的决策指令真正应
+用 于 航 行 控 制，实 现 闭 环 控 制 验 证，探 索 其 在 实
+船自主航行任务中的可行性。
+参考文献：  
+ 严新平, 刘佳仑, 范爱龙, 等. 智能船舶技术发展与趋势
+简述 [J]. 船舶工程, 2020, 42(3): 15−20.
+YAN  X  P,  LIU  J  L,  FAN  A  L,  et  al.  The  development
+and  tendency  of  intelligent  vessel  techniques[J].  Ship
+Engineering, 2020, 42(3): 15−20 (in Chinese).
+[1]
+ 徐亮, 王欣安, 刘希, 等. 中大型无人船舶自主控制系统
+架构设计及实现 [J]. 中国舰船研究 , 2024, 19(增刊  1):
+1–9.
+XU  L,  WANG  X  A,  LIU  X,  et  al. Architecture  design
+and  implementation  of  autonomous  control  system  for
+medium  and  large  unmanned  surface  ship[J]. Chinese
+Journal  of  Ship  Research, 2024, 19(Supp  1): 1–9 (in
+Chinese).
+[2]
+ 严新平 , 吴超, 马枫. 面向智能航行的货船 “航行脑 ”概
+念设计 [J]. 中国航海, 2017, 40(4): 95–98,136.
+YAN  X  P,  WU  C,  MA  F. Conceptual design  of  naviga-
+tion  brain  system  for  intelligent  cargo  ship[J]. Naviga-
+tion of China, 2017, 40(4): 95–98,136 (in Chinese).
+[3]
+ 中 国 船 级 社. 智 能 船 舶 规 范 2025[EB/OL].  (2025-03-
+12)[2025-04-20]. https://www.ccs.org.cn/ccswz/articleDe-
+tail?id=202503120375512073&columnId=202007171176
+731956.
+China  Classification  Society.  Rules  for  intelligent
+ships[EB/OL].  (2025-03-12)[2025-04-20]. https://www.
+ccs.org.cn/ccswz/articleDetail?id=202503120375512073&
+columnId=202007171176731956 (in Chinese).
+[4]
+ 楼建坤, 徐蒙源, 岳林, 等. 无人舰艇智能航行技术进展
+与前沿 [J]. 中国舰船研究, 2025, 20(1): 3–14.
+LOU  J  K,  XU  M  Y,  YUE  L,  et  al. Advances and  fron-
+tiers of  key  technologies  in  intelligent  navigation  for  un-
+manned  surface  vehicles[J]. Chinese Journal  of  Ship  Re-
+search, 2025, 20(1): 3–14 (in Chinese).
+[5]
+ HUANG  Y,  CHEN  L,  CHEN  P,  et  al. Ship  collision
+avoidance  methods:  state-of-the-art[J]. Safety  Science,
+2020, 121: 451–473.
+[6]
+ 李丽娜 , 邵哲平 . 船舶拟人智能避碰决策理论介绍 [J].
+中国海事, 2011(7): 24–27.
+[7]
+LI  L  N,  SHAO  Z  P. Introduction of  the  personified  in-
+telligence decision-making theory for ship collision avoid-
+ance[J]. China  Maritime  Safety, 2011(7): 24–27 (in Chi-
+nese).
+ BAKDI  A,  VANEM  E. Fullest  COLREGs  evaluationusing  fuzzy  logic  for  collaborative  decision-making anal-
+ysis  of  autonomous  ships  in  complex  situations[J]. IEEE
+Transactions on Intelligent Transportation Systems, 2022,
+23(10): 18433–18445.
+[8]
+ PARK  J,  KIM  J. Predictive  evaluation  of  ship  collision
+risk  using  the  concept  of  probability  flow[J]. IEEE Jour-
+nal of Oceanic Engineering, 2017, 42(4): 836–845.
+[9]
+ 王鸿东, 易宏, 向金林, 等. 基于海事规则的中型无人艇
+避 碰 路 径 规 划 算 法 研 究 及 应 用[J]. 中 国 舰 船 研 究,
+2022, 17(5): 184–195,203.
+WANG  H  D,  YI  H,  XIANG  J  L,  et  al. Collision avoid-
+ance  path  planning  algorithm  research  and  application  of
+medium-sized  USV  based  on  COLREGS[J]. Chinese
+Journal  of  Ship  Research, 2022, 17(5): 184–195,203 (in
+both Chinese and English).
+[10]
+ TENGESDAL T, JOHANSEN T A, BREKKE E F. Ship col-
+lision  avoidance  utilizing  the  cross-entropy  method  for
+collision  risk  assessment[J]. IEEE Transactions  on  Intel-
+ligent Transportation Systems, 2022, 23(8): 11148–11161.
+[11]
+ SHEN  H  Q,  HASHIMOTO  H,  MATSUDA  A,  et  al.
+Automatic  collision  avoidance  of  multiple  ships  based
+on  deep  Q-learning[J]. Applied  Ocean  Research, 2019,
+86: 268–288.
+[12]
+ 关巍 , 郝淑慧 , 崔哲闻 , 等. 基于改进 DDPG 算法的无
+人船自主避碰决策方法 [J]. 中国舰船研究 , 2025, 20(1):
+172–180.
+GUAN  W,  HAO  S  H,  CUI  Z  W,  et  al. Autonomous de-
+cision-making method  of  unmanned  ship  based  on  im-
+proved  DDPG  algorithm[J]. Chinese Journal  of  Ship  Re-
+search, 2025, 20(1): 172–180 (in Chinese).
+[13]
+ CHEN L,  SINAVSKI  O,  HÜNERMANN  J,  et  al.  Driv-
+ing  with  LLMs:  fusing  object-level  vector  modality  for
+explainable  autonomous  driving[C]//Proceedings  of  the
+2024  IEEE  International  Conference  on  Robotics  and
+Automation  (ICRA).  Yokohama:  IEEE,  2024:  14093−
+14100.
+[14]
+ XU  Z  H,  ZHANG  Y  J,  XIE  E  Z,  et  al. DriveGPT4: in-
+terpretable  end-to-end autonomous  driving  via  large  lan-
+guage  model[J]. IEEE  Robotics  and  Automation  Letters,
+2024, 9(10): 8186–8193.
+[15]
+ WANG  W  H,  XIE  J  W,  HU  C  Y,  et  al.  DriveMLM:
+aligning  multi-modal large  language  models  with  behav-
+ioral  planning  states  for  autonomous  driving[EB/OL].
+(2023-12-14)[2025-04-01]. https://doi.org/10.48550/arX-
+iv.2312.09245.
+[16]
+ TIAN X  Y,  GU  J  R,  LI  B  L,  et  al.  DriveVLM:  the  con-
+vergence  of  autonomous  driving  and  large  vision-lan-
+guage models[EB/OL]. (2024-02-19)[2025-04-01]. https://
+doi.org/10.48550/arXiv.2402.12289.
+[17]
+ 陈立家, 王凯, 黄立文, 等. 船舶自主航行虚拟测试场景
+研究进展 [J]. 中国舰船研究, 2025, 20(1): 25–37.
+CHEN  L  J,  WANG  K,  HUANG  L  W,  et  al. Research
+progress  on  test  scenario  of  ship  autonomous  navigation
+[18]
+第 6 期 刘雅琦等 ：面向船舶航行决策任务的大模型技术应用研究 99
+===== PAGE 11 =====
+.
+[J]. Chinese Journal of Ship Research, 2025, 20(1): 25–37
+(in Chinese).
+ 李诗杰, 李佳林, 刘佳仑, 等. 基于
+启发式搜索的船舶会
+遇测试场景生成优化方法 [J]. 中国造船 , 2025, 66(1):
+134–145.
+LI S J, LI J L, LIU J L, et al. Optimisation method for ship
+encounter  test  scenario  generation  based  on  heuristic
+search[J]. Shipbuilding  of  China, 2025, 66(1): 134–145
+(in Chinese).
+[19]
+ 李丽娜. 船舶自动避碰研究中安全会遇距离等要素的确
+定 [J]. 大连海事大学学报, 2002, 28(3): 23–26.
+LI  L  N. Determination of  the  factors  about  safe  dis-
+tance of  approach  and  etc  on  the  research  of  ship  auto-
+matic  avoidance  collision[J]. Journal of  Dalian  Mar-
+itime University, 2002, 28(3): 23–26 (in Chinese).
+[20]
+ 丁志国, 张新宇, 王程博, 等. 基于驾驶实践的无人船智
+能 避 碰 决 策 方 法 [J]. 中 国 舰 船 研 究 , 2021, 16(1):
+96–104,113.
+DING  Z  G,  ZHANG  X  Y,  WANG  C  B,  et  al. Intelli-
+gent  collision  avoidance  decision-making method  for  un-
+manned  ships  based  on  driving  practice[J]. Chinese
+Journal  of  Ship  Research, 2021, 16(1): 96–104,113 (in
+Chinese).
+[21]
+ GILARDI  F,  ALIZADEH  M,  KUBLI  M. ChatGPT out-
+performs  crowd  workers  for  text-annotation  tasks[J].
+Proceedings  of  the  National  Academy  of  Sciences  of  the
+United States of America, 2023, 120(30): e2305016120.
+[22]
+ 唐小林, 甘露, 李国法, 等. 面向自动驾驶的大模型对齐
+技术: 综述 [J]. 汽车工程, 2024, 46(11): 1937–1951.
+TANG  X  L,  GAN  L,  LI  G  F,  et  al. Large model  align-
+ment  technology  for  autonomous  driving:  a  review[J].
+Automotive  Engineering, 2024, 46(11): 1937–1951 (in
+Chinese).
+[23]
+ LESTER  B,  AL-RFOU  R,  CONSTANT  N.  The  power
+of  scale  for  parameter-efficient  prompt  tuning[EB/OL].
+(2021-04-18)[2025-04-01]. https://doi.org/10.48550/arX-
+iv.2104.08691.
+[24]
+ HU  E,  SHEN  Y  L,  WALLIS  P,  et  al.  LoRA:  low-rank
+adaptation  of  large  language  models  [EB/OL].  (2021-
+10-16)  [2025-03-03].https://doi.org/10.48550/arXiv.2106.
+09685.
+[25]
+ LIN  J,  TANG  J  M,  TANG  H  T,  et  al.  AWQ:  activation-
+aware  weight  quantization  for  on-device LLM  compres-
+sion  and  acceleration[EB/OL].(2024-07-18)[2025-04-01].
+https://doi.org/10.48550/arXiv.2306.00978.
+[26]
+ 
+Research on the application of large language models for
+ship navigation decision-making
+LIU Yaqi
+1
+, TANG Hao
+1
+, WANG Xin'an
+1
+, GUO Lifeng
+1
+, LI Aoyan
+2
+, ZHONG Congwei
+*1
+1 Shanghai Division, China Ship Development and Design Center, Shanghai 201108, China
+2 Beijing Douyin Information Service Co., Ltd., Beijing 100080, China
+Abstract: ［Objective］To address the limitations in generalization capability and interpretability of deci-
+sion outputs  in  current  intelligent  ship  navigation  systems,  this  study  explores  the  application  of  large  lan-
+guage  model  (LLM)  technology.  The  research  specifically  targets  open-sea  autonomous  collision  avoidance
+tasks.［Method］First,  the  methodology  begins  by  extracting  ship  encounter  scenarios  from  pre-processed
+automatic  identification  system  (AIS)  data.  Using  quantitative  collision  risk  assessment  and  COLREGs-
+compliant encounter classification, representative scenarios are systematically sampled to build a diversified
+scenario library, providing diverse training samples for the LLM. Next, a scene-instruction mapping module is
+introduced  to  convert  scene  data  into  descriptions,  forming  the  foundation  for  the  LLM.  By  analyzing  key
+components of ship navigation decision-making tasks, we propose an LLM tailored for ship navigation deci-
+sion tasks. This model employs a multi-turn dialogue design and incorporates a hierarchical reasoning frame-
+work,  which  progresses  through  three  phases:  cognition,  analysis,  and  decision.  This  structure  enables  the
+model  to  handle  navigation  scenarios  progressively  from  simpler  to  more  complex  tasks.  Additionally,  The
+model is capable of directly supporting the planning of subsequent driving actions and trajectory generation.
+Finally,  both  qualitative  and  quantitative  experiments  are  conducted  to  validate  the  proposed  method.
+［Results］The model demonstrates strong comprehension of navigation scenarios, as evidenced by its per-
+formance in scenario-based QA tasks. In decision-making and trajectory planning, the model achieves an F1-
+score of 0.92 for direction action classification, an F1-score of 0.82 for speed action classification, and main-
+tains trajectory planning errors below 10 meters. Additionally, the time consumption of the algorithm is calcu-
+lated and analyzed. These quantitative results confirm the model's effectiveness in ship navigation decision-
+making  and  path  planning.［ Conclusion］ The  results  indicate  that  the  proposed  method  provides  a  novel
+technical approach for advancing ship autonomous navigation.
+Key words: large language model；intelligent ships；autonomous navigation；autonomous decision-making ；
+automatic identification system ；collision avoidance；data mining
+100 “大模型驱动的舰船人工智能 ”专题 2025 年

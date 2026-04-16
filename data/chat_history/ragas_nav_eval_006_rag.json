@@ -1,0 +1,177 @@
+[
+  {
+    "type": "human",
+    "data": {
+      "content": "雾天航行应该如何处理航速？",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": null
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "根据提供的参考资料，雾天航行时处理航速的可执行建议如下：\n\n1. **必须以安全速度航行**：根据规则6（Safe Speed）和规则19（Conduct of Vessels in Restricted Visibility），在雾天（能见度受限情况下），所有船舶必须以\"安全速度\"航行，该速度应适应能见度受限的条件。\n\n2. **具体操作要求**：\n   - 船舶必须能够采取适当有效的行动避免碰撞\n   - 船舶必须能在适合当时情况和条件的距离内停船\n   - 动力船应使发动机随时可以立即操作（规则19b）\n\n3. **听到雾号时的处理**：\n   - 如果听到前方船的雾号，或无法避免与前方船的近距离情况，应将速度减至能保持航向的最低速度\n   - 必要时应将全部动力停止\n   - 在危险解除前，必须以极谨慎的方式航行（规则19e）\n\n4. **考虑因素**：\n   - 特别注意能见度状态（规则6a(i)）\n   - 考虑交通密度、船舶操纵性、风浪海况等因素（规则6a）\n\n**执行建议**：在雾天航行时，应将航速降低至能确保在能见度范围内及时停船的速度，动力船应随时准备操纵引擎。如听到前方雾号，应立即减速至最低维持航向的速度，必要时停船，直到确认安全为止。\n\n（依据：规则6和规则19，特别是规则19b和19e）",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "ai",
+      "name": null,
+      "id": null,
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null
+    }
+  },
+  {
+    "type": "human",
+    "data": {
+      "content": "雾天航行应该如何处理航速？",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": null
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "根据提供的参考资料，雾天航行处理航速的可执行建议如下：\n\n1. **必须以安全速度航行**：根据规则19(b)，在能见度受限情况下，所有船舶必须以\"安全速度\"航行，该速度应适应能见度受限的条件。\n\n2. **动力船操作要求**：根据规则19(b)，动力船应使发动机随时可以立即操作。\n\n3. **听到雾号时的处理**：根据规则19(e)，如果听到前方船的雾号，或无法避免与前方船的近距离情况，应：\n   - 将速度减至能保持航向的最低速度\n   - 必要时将全部动力停止\n   - 在危险解除前，以极谨慎方式航行\n\n4. **安全速度标准**：根据规则6，安全速度应确保船舶能在适合当时情况和条件的距离内停船。\n\n**执行要点**：雾天航行时，应将航速降低至能确保在能见度范围内及时停船的速度，动力船应随时准备操纵引擎。如听到前方雾号，立即减速至最低维持航向速度，必要时停船，直到确认安全为止。\n\n（依据：规则6和规则19，特别是规则19b和19e）",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "ai",
+      "name": null,
+      "id": null,
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null
+    }
+  },
+  {
+    "type": "human",
+    "data": {
+      "content": "雾天航行应该如何处理航速？",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": null
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "根据提供的参考资料，雾天航行处理航速的可执行建议如下：\n\n1. **以安全速度航行**：根据规则19(b)，所有船舶在能见度受限（雾天）情况下必须以\"安全速度\"航行，该速度应适应能见度受限的条件。安全速度的定义是：船舶能够采取适当有效的行动避免碰撞，并在适合当时情况和条件的距离内停船。\n\n2. **动力船舶操作要求**：根据规则19(b)，动力船舶应使发动机随时可以立即操作。\n\n3. **听到雾号时的处理**：根据规则19(e)：\n   - 一旦听到前方船的雾号，或无法避免与前方船的近距离情况，应立即将航速减至能保持航向的最低速度。\n   - 必要时应将全部动力停止（\"take all her way off\"）。\n   - 在碰撞危险解除前，必须以极谨慎方式航行（\"navigate with extreme caution\"）。\n\n**执行要点**：雾天航行时，应将航速降低至能在能见度范围内及时停船的速度，动力船应随时准备操纵引擎。如听到前方雾号，立即减速至最低维持航向速度，必要时停船，直至确认安全。\n\n（依据：规则19，特别是19(b)和19(e)）",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "ai",
+      "name": null,
+      "id": null,
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null
+    }
+  },
+  {
+    "type": "human",
+    "data": {
+      "content": "雾天航行应该如何处理航速？",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": null
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "根据提供的参考资料，雾天航行处理航速的可执行建议如下：\n\n1. **必须以安全速度航行**：根据规则19(b)，在能见度受限（雾天）情况下，所有船舶必须以\"安全速度\"航行，该速度应适应能见度受限的条件。安全速度的定义是：船舶能够采取适当有效的行动避免碰撞，并在适合当时情况和条件的距离内停船。\n\n2. **动力船操作要求**：根据规则19(b)，动力船舶应使发动机随时可以立即操作。\n\n3. **听到雾号时的处理**：根据规则19(e)：\n   - 一旦听到前方船的雾号（\"apparently forward of her beam\"），或无法避免与前方船的近距离情况，应立即：\n     * 将航速减至能保持航向的最低速度\n     * 必要时将全部动力停止（\"take all her way off\"）\n     * 以极谨慎方式航行（\"navigate with extreme caution\"）直至碰撞危险解除\n\n**执行要点**：\n- 雾天航行时，应将航速降至能在能见度范围内及时停船的速度\n- 动力船应随时准备操纵引擎\n- 一旦听到前方雾号，立即减速至最低维持航向速度，必要时停船，直到确认安全\n\n（依据：规则19，特别是19(b)和19(e)）",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "ai",
+      "name": null,
+      "id": null,
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null
+    }
+  },
+  {
+    "type": "human",
+    "data": {
+      "content": "雾天航行应该如何处理航速？",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": null
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "根据提供的参考资料，雾天航行处理航速的可执行建议如下：\n\n1. **必须以安全速度航行**：根据规则19(b)，在能见度受限（雾天）情况下，所有船舶必须以\"安全速度\"航行，该速度应适应能见度受限的条件。安全速度的定义是：船舶能够采取适当有效的行动避免碰撞，并在适合当时情况和条件的距离内停船。\n\n2. **动力船操作要求**：根据规则19(b)，动力船舶应使发动机随时可以立即操作。\n\n3. **听到雾号时的处理**：根据规则19(e)：\n   - 一旦听到前方船的雾号（\"apparently forward of her beam\"），或无法避免与前方船的近距离情况，应立即：\n     * 将航速减至能保持航向的最低速度\n     * 必要时将全部动力停止（\"take all her way off\"）\n     * 以极谨慎方式航行（\"navigate with extreme caution\"）直至碰撞危险解除\n\n**执行要点**：\n- 雾天航行时，应将航速降至能在能见度范围内及时停船的速度\n- 动力船应随时准备操纵引擎\n- 一旦听到前方雾号，立即减速至最低维持航向速度，必要时停船，直到确认安全\n\n（依据：规则19，特别是19(b)和19(e)）",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "ai",
+      "name": null,
+      "id": null,
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null
+    }
+  },
+  {
+    "type": "human",
+    "data": {
+      "content": "雾天航行应该如何处理航速？",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": null
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "根据提供的参考资料，雾天航行处理航速的可执行建议如下：\n\n1. **必须以安全速度航行**：根据规则19(b)，在能见度受限（雾天）情况下，所有船舶必须以\"安全速度\"航行，该速度应适应能见度受限的条件。安全速度的定义是：船舶能够采取适当有效的行动避免碰撞，并在适合当时情况和条件的距离内停船。\n\n2. **动力船操作要求**：根据规则19(b)，动力船舶应使发动机随时可以立即操作。\n\n3. **听到雾号时的处理**：根据规则19(e)：\n   - 一旦听到前方船的雾号（\"apparently forward of her beam\"），或无法避免与前方船的近距离情况，应立即：\n     * 将航速减至能保持航向的最低速度\n     * 必要时将全部动力停止（\"take all her way off\"）\n     * 以极谨慎方式航行（\"navigate with extreme caution\"）直至碰撞危险解除\n\n**执行要点**：\n- 雾天航行时，应将航速降至能在能见度范围内及时停船的速度\n- 动力船应随时准备操纵引擎\n- 一旦听到前方雾号，立即减速至最低维持航向速度，必要时停船，直到确认安全\n\n（依据：规则19，特别是19(b)和19(e)）",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "ai",
+      "name": null,
+      "id": null,
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null
+    }
+  },
+  {
+    "type": "human",
+    "data": {
+      "content": "雾天航行应该如何处理航速？",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": null
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "根据提供的参考资料，雾天航行处理航速的**可执行建议**如下：\n\n1. **必须以安全速度航行**：  \n   - 根据规则19(b)，在能见度受限（雾天）情况下，所有船舶必须以\"安全速度\"航行，该速度应适应能见度受限的条件。  \n   - **安全速度定义**：船舶能够采取适当有效的行动避免碰撞，并在适合当时情况和条件的距离内停船（规则6）。\n\n2. **动力船舶操作要求**：  \n   - 根据规则19(b)，动力船舶应使发动机随时可以立即操作（\"have her engines ready for immediate maneuver\"）。\n\n3. **听到雾号时的紧急处理**：  \n   - 根据规则19(e)，一旦听到前方船的雾号（\"apparently forward of her beam\"），或无法避免与前方船的近距离情况，应立即：  \n     ✅ **将航速减至能保持航向的最低速度**  \n     ✅ **必要时将全部动力停止**（\"take all her way off\"）  \n     ✅ **以极谨慎方式航行**（\"navigate with extreme caution\"）  \n     *直至碰撞危险完全解除*。\n\n**执行要点**：  \n- 雾天航行时，**首要任务是降低航速至能在能见度范围内及时停船**的速度。  \n- 无需等待\"风险碰撞\"确认，**听到前方雾号即触发减速程序**。  \n- 保持雷达/视觉持续监测，但**不能依赖雷达替代实际观测**（规则19d）。\n\n（依据：规则19，特别是19(b)和19(e)；安全速度标准参考规则6）",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "ai",
+      "name": null,
+      "id": null,
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null
+    }
+  }
+]

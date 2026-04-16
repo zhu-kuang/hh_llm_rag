@@ -1,0 +1,27 @@
+[
+  {
+    "type": "human",
+    "data": {
+      "content": "作为直航船，应该一直不动吗？",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": null
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "根据提供的参考资料，作为直航船（stand-on vessel）**不应该一直不动**。以下是基于规则的明确说明和可执行建议：\n\n### 根据规则17（Action by Stand-on Vessel）：\n1. **常规情况**（规则17(a)(i)）：  \n   > \"Where one of two vessels is to keep out of the way the other shall keep her course and speed.\"  \n   *直航船在正常情况下应保持航向和航速。*\n\n2. **例外情况**（规则17(a)(ii)）：  \n   > \"The latter vessel may however take action to avoid collision by her maneuver alone, as soon as it becomes apparent to her that the vessel required to keep out of the way is not taking appropriate action in compliance with these Rules.\"  \n   *如果直航船发现让路船（give-way vessel）未采取适当行动，应立即采取独立行动避免碰撞。*\n\n3. **紧急情况**（规则17(b)）：  \n   > \"When, from any cause, the vessel required to keep her course and speed finds herself so close that collision cannot be avoided by the action of the give-way vessel alone, she shall take such action as will best aid to avoid collision.\"  \n   *若直航船发现碰撞已无法仅靠让路船行动避免，必须采取最佳行动避免碰撞。*\n\n### 可执行建议：\n1. **常规操作**：  \n   - 保持航向和航速（除非有明确风险）。\n   - 持续观察让路船行动（规则5：Look-out）。\n\n2. **需行动的触发条件**（立即执行）：\n   - 让路船未按规则16（早期、实质性行动）避让；\n   - 通过雷达/目视发现让路船行动不当（规则19）；\n   - 情况已紧急到\"仅靠让路船无法避免碰撞\"。\n\n3. **行动原则**：\n   - 采取**最有效**的避让动作（如减速、小幅度转向）；\n   - 避免规则17(c)禁止的动作：  \n     > \"A power-driven vessel which takes action in a crossing situation... shall, if the circumstances of the case admit, not alter course to port for a vessel on her own port side.\"  \n     *若为机动船，避免向左转向（针对本船左舷的船）。*\n\n### 结论：\n直航船**不是绝对不动**，而是：\n- **正常情况**：保持航向航速；\n- **异常/紧急情况**：必须主动采取避让行动。\n\n> ✅ **正确做法**：持续监控让路船行动，若发现其未合规避让或碰撞已不可避免，立即采取有效行动（如减速、转向），并遵守规则17和19的限制（如避免向左转向）。\n\n（注：参考资料中无\"直航船必须绝对不动\"的条款，规则17明确赋予直航船在特定条件下的行动权。）",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "ai",
+      "name": null,
+      "id": null,
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null
+    }
+  }
+]

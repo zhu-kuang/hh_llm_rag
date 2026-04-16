@@ -1,0 +1,6 @@
+id,category,question,recall_at_3,recall_at_5,mrr,ndcg_at_5
+nav_eval_001,lookout,夜间能见度一般时，值班驾驶员最基本必须做什么？,0.0,0.0,0.0,0.0
+nav_eval_002,lookout,在普通航行中，避免碰撞最先要做到哪一条？,0.0,0.0,0.0,0.0
+nav_eval_003,lookout,我现在最应该先关注什么，才能尽早发现碰撞风险？,0.0,0.0,0.0,0.0
+nav_eval_004,lookout,如果只做一件事来提高避碰安全，优先是什么？,0.0,0.0,0.0,0.0
+nav_eval_005,lookout,请给我一句话说明瞭望义务。,0.0,0.0,0.0,0.0

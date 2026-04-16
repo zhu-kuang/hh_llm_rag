@@ -1,0 +1,15 @@
+streamlit
+langchain
+langchain-core
+langchain-community
+langchain-openai
+langchain-chroma
+langchain-text-splitters
+chromadb
+pypdf
+dashscope
+openai
+rank-bm25
+sentence-transformers
+datasets
+ragas

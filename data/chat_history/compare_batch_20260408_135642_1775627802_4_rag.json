@@ -1,0 +1,27 @@
+[
+  {
+    "type": "human",
+    "data": {
+      "content": "受操纵能力限制船和普通动力船相遇，谁优先？",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": null
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "根据提供的参考资料，我需要回答\"受操纵能力限制船和普通动力船相遇，谁优先？\"的问题。\n\n在参考资料中，规则18（Responsibilities Between Vessels）明确指出：\n\n> (a) A power-driven vessel underway shall keep out of the way of: \n> (i) a vessel not under command; \n> (ii) a vessel restricted in her ability to maneuver; \n> (iii) a vessel engaged in fishing; \n> (iv) a sailing vessel.\n\n这清楚表明：**普通动力船（power-driven vessel）应当为受操纵能力限制船（vessel restricted in her ability to maneuver）让路**。\n\n因此，当受操纵能力限制船和普通动力船相遇时，**受操纵能力限制船有优先权**，普通动力船必须为其让路。\n\n可执行建议：\n1. 普通动力船应立即采取行动，保持足够距离，避免与受操纵能力限制船发生碰撞\n2. 普通动力船应尽早、大幅度地向右转向（根据规则14），确保从受操纵能力限制船的左舷通过\n3. 普通动力船不应等待受操纵能力限制船采取行动，而应主动承担让路责任\n\n这是国际海上避碰规则（COLREGs）中的明确要求，受操纵能力限制船因其特殊状态（如操作受限、难以机动），享有优先通行权。",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "ai",
+      "name": null,
+      "id": null,
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null
+    }
+  }
+]

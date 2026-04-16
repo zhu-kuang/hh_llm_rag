@@ -1,0 +1,177 @@
+[
+  {
+    "type": "human",
+    "data": {
+      "content": "什么时候需要减速来保证安全？",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": null
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "根据提供的参考资料，以下情况需要减速以保证航行安全：\n\n1. **存在碰撞风险时**：\n   - \"If necessary to avoid collision or allow more time to assess the situation, a vessel shall slacken her speed or take all way off by stopping or reversing her means of propulsion.\"（第26页）\n   - 这是最明确的减速要求：当需要避免碰撞或有更多时间评估情况时，必须减速或停止。\n\n2. **能见度不良时**：\n   - \"Except where it has been determined that a risk of collision does not exist, every vessel which hears apparently forward of her beam the fog signal of another vessel, or which cannot avoid a close-quarters situation with another vessel forward of her beam, shall reduce her speed to the minimum at which she can be kept on course.\"（第44-45页）\n   - 当听到前方船的雾号或无法避免近距离情况时，必须将速度减至能保持航向的最低速度。\n\n3. **安全速度要求**：\n   - \"Every vessel shall at all times proceed at a safe speed so that she can take proper and effective action to avoid collision and be stopped within a distance appropriate to the prevailing circumstances and conditions.\"（第23页）\n   - 无论何时，船舶都必须保持安全速度，确保能在适当距离内停止。\n\n**可执行建议**：\n- 当发现潜在碰撞风险时，立即减速\n- 在能见度不良（如雾天）听到前方船雾号时，将速度减至能保持航向的最低速度\n- 如有必要，采取\"全部减速\"（take all way off）或倒车措施\n- 无论何种情况，减速后仍需保持谨慎航行，直到碰撞危险解除\n\n这些要求是国际和内河航行规则中明确规定的，是船舶驾驶员必须遵守的基本安全措施。",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "ai",
+      "name": null,
+      "id": null,
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null
+    }
+  },
+  {
+    "type": "human",
+    "data": {
+      "content": "什么时候需要减速来保证安全？",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": null
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "根据提供的参考资料，以下情况需要减速以保证航行安全：\n\n1. **当需要避免碰撞或评估情况时**：\n   - \"If necessary to avoid collision or allow more time to assess the situation, a vessel shall slacken her speed or take all way off by stopping or reversing her means of propulsion.\"（第26页）\n   - **可执行建议**：一旦发现潜在碰撞风险，立即减速或停止，以便有足够时间评估情况并采取适当行动。\n\n2. **在能见度不良时**：\n   - \"Except where it has been determined that a risk of collision does not exist, every vessel which hears apparently forward of her beam the fog signal of another vessel, or which cannot avoid a close-quarters situation with another vessel forward of her beam, shall reduce her speed to the minimum at which she can be kept on course.\"（第44-45页）\n   - **可执行建议**：当听到前方船的雾号或无法避免近距离情况时，将速度减至能保持航向的最低速度，必要时\"全部减速\"（take all way off）并谨慎航行，直到危险解除。\n\n3. **在近距离情况（close-quarters situation）中**：\n   - \"in the event of a close-quarters situation, a vessel shall slacken her speed or take all way off by stopping or reversing her means of propulsion.\"（第27页）\n   - **可执行建议**：当两船处于近距离危险区域时，立即减速或停止，避免碰撞。\n\n**核心原则**：\n- 船舶必须始终以\"安全速度\"航行（\"Every vessel shall at all times proceed at a safe speed...\"，第23页），即能采取适当有效行动避免碰撞并能在适当距离内停止的速度。\n- 当当前速度无法满足安全速度要求时，必须减速。\n\n**总结可执行建议**：\n1. 一旦发现潜在碰撞风险，立即减速\n2. 在能见度不良（如雾天）听到前方船雾号时，将速度减至能保持航向的最低速度\n3. 无法避免近距离情况时，必须减速或停止\n4. 无论何种情况，减速后仍需保持谨慎航行，直到碰撞危险解除\n\n这些是国际和内河航行规则中明确规定的必须减速的场景，是船舶驾驶员必须遵守的基本安全措施。",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "ai",
+      "name": null,
+      "id": null,
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null
+    }
+  },
+  {
+    "type": "human",
+    "data": {
+      "content": "什么时候需要减速来保证安全？",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": null
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "根据提供的参考资料，以下情况需要减速以保证航行安全：\n\n1. **需要避免碰撞或评估情况时**：\n   - \"If necessary to avoid collision or allow more time to assess the situation, a vessel shall slacken her speed or take all way off by stopping or reversing her means of propulsion.\"（第26页）\n   - **可执行建议**：一旦发现潜在碰撞风险，立即减速或停止，以便有足够时间评估情况并采取适当行动。\n\n2. **能见度不良时**：\n   - \"Except where it has been determined that a risk of collision does not exist, every vessel which hears apparently forward of her beam the fog signal of another vessel, or which cannot avoid a close-quarters situation with another vessel forward of her beam, shall reduce her speed to the minimum at which she can be kept on course. She shall if necessary take all her way off and, in any event, navigate with extreme caution until danger of collision is over.\"（第44-45页）\n   - **可执行建议**：在雾天或能见度不良时，一旦听到前方船的雾号或无法避免近距离情况，必须将速度减至能保持航向的最低速度，必要时\"全部减速\"（take all way off），并保持极度谨慎直到危险解除。\n\n3. **近距离情况（close-quarters situation）中**：\n   - \"in the event of a close-quarters situation, a vessel shall slacken her speed or take all way off by stopping or reversing her means of propulsion.\"（第27页）\n   - **可执行建议**：当两船处于近距离危险区域时，立即减速或停止，避免碰撞。\n\n**核心原则**：\n- 船舶必须始终以\"安全速度\"航行（\"Every vessel shall at all times proceed at a safe speed...\"，第23页），即能采取适当有效行动避免碰撞并能在适当距离内停止的速度。\n- 当当前速度无法满足安全速度要求时，必须减速。\n\n**总结可执行建议**：\n1. 一旦发现潜在碰撞风险，立即减速\n2. 在能见度不良（如雾天）听到前方船雾号时，将速度减至能保持航向的最低速度\n3. 无法避免近距离情况时，必须减速或停止\n4. 无论何种情况，减速后仍需保持谨慎航行，直到碰撞危险解除\n\n这些是国际和内河航行规则中明确规定的必须减速的场景，是船舶驾驶员必须遵守的基本安全措施。",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "ai",
+      "name": null,
+      "id": null,
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null
+    }
+  },
+  {
+    "type": "human",
+    "data": {
+      "content": "什么时候需要减速来保证安全？",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": null
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "根据提供的参考资料，以下情况需要减速以保证航行安全：\n\n**必须减速的明确情况**：\n\n1. **存在碰撞风险时**：\n   - \"If necessary to avoid collision or allow more time to assess the situation, a vessel shall slacken her speed or take all way off by stopping or reversing her means of propulsion.\"（第26页）\n   - **可执行建议**：一旦发现潜在碰撞风险，立即减速或停止（take all way off），以便有足够时间评估情况并采取适当行动。\n\n2. **能见度不良时**：\n   - \"Except where it has been determined that a risk of collision does not exist, every vessel which hears apparently forward of her beam the fog signal of another vessel, or which cannot avoid a close-quarters situation with another vessel forward of her beam, shall reduce her speed to the minimum at which she can be kept on course. She shall if necessary take all her way off and, in any event, navigate with extreme caution until danger of collision is over.\"（第44-45页）\n   - **可执行建议**：在雾天或能见度不良时，一旦听到前方船的雾号或无法避免近距离情况，必须将速度减至能保持航向的最低速度，必要时\"全部减速\"（take all way off），并保持极度谨慎直到危险解除。\n\n3. **近距离情况（close-quarters situation）**：\n   - \"in the event of a close-quarters situation, a vessel shall slacken her speed or take all way off by stopping or reversing her means of propulsion.\"（第27页）\n   - **可执行建议**：当两船处于近距离危险区域时，立即减速或停止，避免碰撞。\n\n**核心原则**：\n- 船舶必须始终以\"安全速度\"航行（\"Every vessel shall at all times proceed at a safe speed...\"，第23页），即能采取适当有效行动避免碰撞并能在适当距离内停止的速度。\n- 当当前速度无法满足安全速度要求时，必须减速。\n\n**总结可执行建议**：\n1. 一旦发现潜在碰撞风险，立即减速或停止\n2. 在能见度不良（如雾天）听到前方船雾号时，将速度减至能保持航向的最低速度\n3. 无法避免近距离情况时，必须减速或停止\n4. 无论何种情况，减速后仍需保持谨慎航行，直到碰撞危险解除\n\n这些是国际和内河航行规则中明确规定的必须减速的场景，是船舶驾驶员必须遵守的基本安全措施。",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "ai",
+      "name": null,
+      "id": null,
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null
+    }
+  },
+  {
+    "type": "human",
+    "data": {
+      "content": "什么时候需要减速来保证安全？",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": null
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "根据提供的参考资料，以下情况必须减速以保证航行安全：\n\n**必须减速的明确情况**：\n\n1. **存在碰撞风险时**：\n   - \"If necessary to avoid collision or allow more time to assess the situation, a vessel shall slacken her speed or take all way off by stopping or reversing her means of propulsion.\"（第26页）\n   - **可执行建议**：一旦发现潜在碰撞风险，立即减速或\"全部减速\"（take all way off），停止或倒车，以便有足够时间评估情况并采取适当行动。\n\n2. **能见度不良时**：\n   - \"Except where it has been determined that a risk of collision does not exist, every vessel which hears apparently forward of her beam the fog signal of another vessel, or which cannot avoid a close-quarters situation with another vessel forward of her beam, shall reduce her speed to the minimum at which she can be kept on course. She shall if necessary take all her way off and, in any event, navigate with extreme caution until danger of collision is over.\"（第44-45页）\n   - **可执行建议**：在雾天或能见度不良时，一旦听到前方船的雾号或无法避免近距离情况，必须将速度减至能保持航向的最低速度，必要时\"全部减速\"（take all way off），并保持极度谨慎直到危险解除。\n\n3. **近距离情况（close-quarters situation）**：\n   - \"in the event of a close-quarters situation, a vessel shall slacken her speed or take all way off by stopping or reversing her means of propulsion.\"（第27页）\n   - **可执行建议**：当两船处于近距离危险区域时，立即减速或停止，避免碰撞。\n\n**核心原则**：\n- 船舶必须始终以\"安全速度\"航行（\"Every vessel shall at all times proceed at a safe speed...\"，第23页），即能采取适当有效行动避免碰撞并能在适当距离内停止的速度。\n- 当当前速度无法满足安全速度要求时，必须减速。\n\n**总结可执行建议**：\n1. 一旦发现潜在碰撞风险，立即减速或\"全部减速\"（take all way off）\n2. 在能见度不良时，听到前方船雾号或无法避免近距离情况，将速度减至能保持航向的最低速度\n3. 处于近距离危险区域时，立即减速或停止\n4. 减速后仍需保持极度谨慎航行，直到碰撞危险完全解除\n\n这些是国际和内河航行规则中明确规定的必须减速的场景，是船舶驾驶员必须遵守的基本安全措施。",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "ai",
+      "name": null,
+      "id": null,
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null
+    }
+  },
+  {
+    "type": "human",
+    "data": {
+      "content": "什么时候需要减速来保证安全？",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": null
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "根据提供的参考资料，以下情况必须减速以保证航行安全：\n\n**必须减速的明确情况**：\n\n1. **需要避免碰撞或评估情况时**：\n   - 规则依据：第26页 \"If necessary to avoid collision or allow more time to assess the situation, a vessel shall slacken her speed or take all way off by stopping or reversing her means of propulsion.\"\n   - **可执行建议**：一旦发现潜在碰撞风险，立即减速或\"全部减速\"（take all way off），停止或倒车，以便有足够时间评估情况并采取适当行动。\n\n2. **能见度不良时**：\n   - 规则依据：第44-45页 \"Except where it has been determined that a risk of collision does not exist, every vessel which hears apparently forward of her beam the fog signal of another vessel, or which cannot avoid a close-quarters situation with another vessel forward of her beam, shall reduce her speed to the minimum at which she can be kept on course. She shall if necessary take all her way off and, in any event, navigate with extreme caution until danger of collision is over.\"\n   - **可执行建议**：在雾天或能见度不良时，一旦听到前方船的雾号或无法避免近距离情况，必须将速度减至能保持航向的最低速度，必要时\"全部减速\"（take all way off），并保持极度谨慎直到危险解除。\n\n3. **近距离情况（close-quarters situation）**：\n   - 规则依据：第27页 \"in the event of a close-quarters situation, a vessel shall slacken her speed or take all way off by stopping or reversing her means of propulsion.\"\n   - **可执行建议**：当两船处于近距离危险区域时，立即减速或停止，避免碰撞。\n\n**核心原则**：\n- 船舶必须始终以\"安全速度\"航行（第23页），即能采取适当有效行动避免碰撞并能在适当距离内停止的速度。\n- 当当前速度无法满足安全速度要求时，必须减速。\n\n**总结可执行建议**：\n1. 一旦发现潜在碰撞风险，立即减速或\"全部减速\"（take all way off）\n2. 在能见度不良时，听到前方船雾号或无法避免近距离情况，将速度减至能保持航向的最低速度\n3. 处于近距离危险区域时，立即减速或停止\n4. 减速后仍需保持极度谨慎航行，直到碰撞危险完全解除\n\n这些是国际和内河航行规则中明确规定的必须减速的场景，是船舶驾驶员必须遵守的基本安全措施。",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "ai",
+      "name": null,
+      "id": null,
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null
+    }
+  },
+  {
+    "type": "human",
+    "data": {
+      "content": "什么时候需要减速来保证安全？",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": null
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "根据提供的参考资料，以下情况必须减速以保证航行安全：\n\n**必须减速的明确情况**：\n\n1. **需要避免碰撞或评估情况时**：\n   - 规则依据：第26页 \"If necessary to avoid collision or allow more time to assess the situation, a vessel shall slacken her speed or take all way off by stopping or reversing her means of propulsion.\"\n   - **可执行建议**：一旦发现潜在碰撞风险，立即减速或\"全部减速\"（take all way off），停止或倒车，以便有足够时间评估情况并采取适当行动。\n\n2. **能见度不良时**：\n   - 规则依据：第44-45页 \"Except where it has been determined that a risk of collision does not exist, every vessel which hears apparently forward of her beam the fog signal of another vessel, or which cannot avoid a close-quarters situation with another vessel forward of her beam, shall reduce her speed to the minimum at which she can be kept on course. She shall if necessary take all her way off and, in any event, navigate with extreme caution until danger of collision is over.\"\n   - **可执行建议**：在雾天或能见度不良时，一旦听到前方船的雾号或无法避免近距离情况，必须将速度减至能保持航向的最低速度，必要时\"全部减速\"（take all way off），并保持极度谨慎直到危险解除。\n\n3. **近距离危险情况（close-quarters situation）**：\n   - 规则依据：第27页 \"in the event of a close-quarters situation, a vessel shall slacken her speed or take all way off by stopping or reversing her means of propulsion.\"\n   - **可执行建议**：当两船处于近距离危险区域时，立即减速或停止，避免碰撞。\n\n**核心原则**：\n- 船舶必须始终以\"安全速度\"航行（第23页），即能采取适当有效行动避免碰撞并能在适当距离内停止的速度。\n- 当当前速度无法满足安全速度要求时，必须减速。\n\n**总结可执行建议**：\n1. 一旦发现潜在碰撞风险，立即减速或\"全部减速\"（take all way off）\n2. 在能见度不良时，听到前方船雾号或无法避免近距离情况，将速度减至能保持航向的最低速度\n3. 处于近距离危险区域时，立即减速或停止\n4. 减速后仍需保持极度谨慎航行，直到碰撞危险完全解除\n\n这些是国际和内河航行规则中明确规定的必须减速的场景，是船舶驾驶员必须遵守的基本安全措施。",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "ai",
+      "name": null,
+      "id": null,
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null
+    }
+  }
+]

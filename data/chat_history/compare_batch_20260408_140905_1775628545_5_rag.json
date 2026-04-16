@@ -1,0 +1,27 @@
+[
+  {
+    "type": "human",
+    "data": {
+      "content": "什么时候应尽早、明显地采取行动？",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": null
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "根据提供的参考资料，\"应尽早、明显地采取行动\"的情况有：\n\n1. **当一艘船被要求为另一艘船让路时**（规则16）：\n   - \"Every vessel which is directed to keep out of the way of another vessel shall, so far as possible, take early and substantial action to keep well clear.\"\n   - 这意味着被要求让路的船舶应尽早、明显地采取行动以保持充分距离。\n\n2. **为避免碰撞而采取的任何行动**（规则8）：\n   - \"Any action taken to avoid collision shall, if the circumstances of the case admit, be positive, made in ample time and with due regard to the observance of good seamanship.\"\n   - \"Any alteration of course and/or speed to avoid collision shall, if the circumstances of the case admit, be large enough to be readily apparent to another vessel observing visually or by radar; a succession of small alterations of course and/or speed should be avoided.\"\n\n3. **当直航船发现让路船没有按规则行动时**（规则17）：\n   - \"The latter vessel may however take action to avoid collision by her maneuver alone, as soon as it becomes apparent to her that the vessel required to keep out of the way is not taking appropriate action in compliance with these Rules.\"\n\n**可执行建议**：\n- 如果您是让路船，应尽早、明显地采取行动（如大幅改变航向或减速），以避免碰撞并保持充分距离。\n- 如果您是直航船，当发现让路船未按规则采取适当行动时，应立即采取明显行动避免碰撞。\n- 任何避免碰撞的行动都应是积极的、在充分时间内进行的，并且足够明显，以便对方能清楚识别。\n- 避免连续进行小幅度的航向或速度调整，这不利于对方判断您的意图。\n\n这些规则适用于国际和内河航行规则（如参考资料所示）。",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "ai",
+      "name": null,
+      "id": null,
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null
+    }
+  }
+]

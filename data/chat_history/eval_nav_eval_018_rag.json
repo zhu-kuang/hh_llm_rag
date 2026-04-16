@@ -1,0 +1,77 @@
+[
+  {
+    "type": "human",
+    "data": {
+      "content": "什么时候应尽早、明显地采取行动？",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": null
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "根据提供的参考资料，\"应尽早、明显地采取行动\"的时机明确出现在规则16（行动由让路船采取）中：\n\n**规则16（国际/内河规则第40页和第41页）**：\n> \"Every vessel which is directed to keep out of the way of another vessel shall, so far as possible, take early and substantial action to keep well clear.\"\n\n**可执行建议**：\n当您是**让路船**（即被指示要给另一艘船让路的船舶）时，必须**尽早、明显地**采取行动以保持足够距离。具体要求包括：\n1. **时机**：在足够早的阶段采取行动（避免临近碰撞时才行动）\n2. **行动性质**：行动必须\"**明显**\"（substantial），即：\n   - 转向角度应足够大（避免小幅度连续转向）\n   - 速度调整应显著（避免微小变化）\n   - 使对方船舶能清晰观察到您的意图\n\n**依据**：\n- 规则8（第27页）进一步强调：\"任何避免碰撞的行动...应是积极的、及时的，并考虑到良好的航海习惯\"，且\"任何航向或速度的改变...应足够大以便另一艘船能明显观察到\"。\n\n**注意**：此义务仅适用于让路船。直航船（stand-on vessel）在规则17中规定，除非确认让路船未采取适当行动，否则应保持航向航速。\n\n**结论**：  \n**当您是让路船时，必须尽早、明显地采取行动**（规则16）。这是避免碰撞的核心义务，需在碰撞风险形成早期实施，且行动需足够显著以被对方船舶明确识别。",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "ai",
+      "name": null,
+      "id": null,
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null
+    }
+  },
+  {
+    "type": "human",
+    "data": {
+      "content": "什么时候应尽早、明显地采取行动？",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": null
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "根据提供的参考资料，**\"应尽早、明显地采取行动\"的时机仅适用于让路船（give-way vessel）**，具体依据如下：\n\n### 核心规则（规则16）：\n> **\"Every vessel which is directed to keep out of the way of another vessel shall, so far as possible, take early and substantial action to keep well clear.\"**  \n> （被指示给另一艘船让路的船舶，应尽可能及早、明显地采取行动以保持足够距离。）\n\n### 关键执行要求：\n1. **时机**（\"early\"）：\n   - 必须在**碰撞风险形成早期**采取行动（避免临近碰撞时才行动）。\n   - 依据规则8(a)：\"任何避免碰撞的行动应...在充足时间内实施\"。\n\n2. **行动性质**（\"substantial\" / \"明显\"）：\n   - 航向或速度的改变必须**足够大**，使对方船舶能清晰观察到（规则8(b)）：\n     > \"任何航向或速度的改变...应足够大以便另一艘船能明显观察到；避免连续小幅调整。\"\n   - 例如：转向角度需≥10°，或速度调整幅度需显著（规则8(c)）。\n\n### 何时不适用？\n- **直航船（stand-on vessel）**：规则17(a)(i)规定直航船**应保持航向航速**，仅在确认让路船未采取适当行动时（规则17(a)(ii)）才可单独行动，但此行动无需\"尽早、明显\"（规则17仅要求\"如情况允许，避免向左转向\"）。\n\n### 可执行建议：\n> **若您是让路船（被指示让路的船舶），必须立即：**  \n> 1. **尽早**：在碰撞风险初现时（如雷达/目视发现对方船位变化）立即行动，避免拖延至最后关头；  \n> 2. **明显**：采取**大角度转向**（如≥10°）或**显著减速**，确保对方能清晰识别您的意图，**避免连续小幅调整**。  \n> *（依据：规则16 + 规则8）*\n\n> **示例**：  \n> - 若您是让路船（如交叉相遇中右舷船），发现对方未避让，应立即**大幅右转**（而非小幅左转），并持续监控对方动态，直至安全通过。\n\n### 依据说明：\n- 仅规则16明确要求让路船\"take early and substantial action\"（尽早、明显行动）。\n- 规则8进一步细化\"substantial\"的定义（行动需足够大、可被对方观察到）。\n- **无证据支持**其他船型（如直航船、直航船）需\"尽早、明显行动\"——直航船的核心义务是\"保持航向航速\"（规则17）。",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "ai",
+      "name": null,
+      "id": null,
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null
+    }
+  },
+  {
+    "type": "human",
+    "data": {
+      "content": "什么时候应尽早、明显地采取行动？",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": null
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "根据提供的参考资料（《航海避碰规则》navrules.pdf），**“应尽早、明显地采取行动”仅适用于让路船（give-way vessel）**，具体时机和要求如下：\n\n---\n\n### **核心规则依据**\n1. **规则16（行动由让路船采取）**：\n   > “Every vessel which is directed to keep out of the way of another vessel shall, so far as possible, take early and substantial action to keep well clear.”  \n   > （被指示给另一艘船让路的船舶，应尽可能及早、明显地采取行动以保持足够距离。）\n\n2. **规则8（行动以避免碰撞）**：\n   > “Any action taken to avoid collision shall... be positive, made in ample time and with due regard to the observance of good seamanship.”  \n   > “Any alteration of course or speed... shall, if the circumstances admit, be large enough to be readily apparent to another vessel observing visually or by radar; a succession of small alterations should be avoided.”  \n   > （避免碰撞的行动应积极、及时，并符合良好航海习惯；航向或速度的改变应足够大，使对方能清晰观察到，避免连续小幅调整。）\n\n---\n\n### **可执行建议**\n| **条件**                | **行动要求**                                                                 | **时机**                                                                 |\n|-------------------------|-----------------------------------------------------------------------------|--------------------------------------------------------------------------|\n| **您是让路船**（被指示让路） | 1. **尽早**：在碰撞风险**初现时**（如雷达/目视发现对方船位变化）立即行动，**避免拖延至最后关头**。<br>2. **明显**：采取**大角度转向**（如≥10°）或**显著减速**（如停船或大幅降速），确保对方能清晰识别意图，**禁止连续小幅调整**。 | - 例如：在交叉相遇中，发现直航船未避让，应立即大幅右转（避免向左转，规则17(c)）或减速，直至安全通过。 |\n| **您是直航船**（stand-on vessel） | **无需**“尽早、明显行动”：<br>规则17(a)(i)规定直航船应“保持航向和速度”；仅在确认让路船未采取适当行动时（规则17(a)(ii)），才可单独行动，但此行动**无“尽早、明显”要求**。 | 仅当确认让路船未行动后，才可采取必要措施（如小幅度转向避让），但需确保安全。 |\n\n---\n\n### **关键说明**\n- **为什么仅限让路船？**  \n  规则16和规则8明确将“early and substantial action”限定为让路船的义务（规则16: “vessel which is directed to keep out of the way”）。直航船的核心义务是“保持航向和速度”（规则17），仅在例外情况下才可行动。\n  \n- **证据不足的排除**：  \n  参考资料中**无任何规则**要求直航船、机动船或任何其他船型“尽早、明显行动”。规则17仅规定直航船在特定情况下“可采取行动”，但未要求“early and substantial”。\n\n---\n\n### **总结：您的行动指南**\n> **若您是让路船（例如：交叉相遇中右舷船或对遇局面中需避让的船），必须立即：**  \n> 1. **在碰撞风险初现时**（如对方船位进入安全距离内），**尽早**采取行动；  \n> 2. **行动必须明显**：大幅转向（如右转≥10°）或显著减速，确保对方清晰识别；  \n> 3. **避免**小幅度连续调整（规则8(b)）。  \n> *（依据：规则16 + 规则8）*  \n\n> **若您是直航船，无需主动“尽早、明显行动”——保持航向航速，仅在确认让路船未行动后，才可采取必要措施。**",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "ai",
+      "name": null,
+      "id": null,
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null
+    }
+  }
+]

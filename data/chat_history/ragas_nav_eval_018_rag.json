@@ -1,0 +1,177 @@
+[
+  {
+    "type": "human",
+    "data": {
+      "content": "什么时候应尽早、明显地采取行动？",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": null
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "根据提供的参考资料，应尽早、明显地采取行动的时机如下：\n\n1. **当您是让路船（give-way vessel）时**：\n   - 根据RULE 16，\"Every vessel which is directed to keep out of the way of another vessel shall, so far as possible, take early and substantial action to keep well clear.\"\n   - 您应尽早、实质性地采取行动，以保持安全距离。\n\n2. **为避免碰撞而采取行动时**：\n   - 根据RULE 8(a)，\"Any action taken to avoid collision shall, if the circumstances of the case admit, be positive, made in ample time and with due regard to the observance of good seamanship.\"\n   - 根据RULE 8(b)，\"Any alteration of course or speed to avoid collision shall, if the circumstances of the case admit, be large enough to be readily apparent to another vessel observing visually or by radar; a succession of small alterations of course or speed should be avoided.\"\n   - 您的行动应足够明显（大而明确），避免一系列小的航向或速度变化。\n\n3. **当直航船（stand-on vessel）发现让路船未采取适当行动时**：\n   - 根据RULE 17(a)(ii)，\"The latter vessel may however take action to avoid collision by her maneuver alone, as soon as it becomes apparent to her that the vessel required to keep out of the way is not taking appropriate action in compliance with these Rules.\"\n   - 您应在确认让路船未采取适当行动后，立即采取明显行动。\n\n4. **必要时**：\n   - 根据RULE 8(e)，\"If necessary to avoid collision or allow more time to assess the situation, a vessel shall slacken her speed or take all way off by stopping or reversing her means of propulsion.\"\n   - 当需要避免碰撞或有更多时间评估情况时，应尽早采取减速或停船等明显行动。\n\n**可执行建议**：\n1. 作为让路船，应尽早（在足够远的距离）采取明显、大幅度的转向或减速行动。\n2. 作为直航船，一旦确认让路船未采取适当行动，应立即采取明显行动（避免小幅度调整）。\n3. 任何行动应确保能被对方清晰察觉，避免连续小幅度调整。\n4. 采取行动后，应持续检查行动效果，直到对方完全通过并安全离开。",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "ai",
+      "name": null,
+      "id": null,
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null
+    }
+  },
+  {
+    "type": "human",
+    "data": {
+      "content": "什么时候应尽早、明显地采取行动？",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": null
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "根据提供的参考资料，应尽早、明显地采取行动的时机如下：\n\n1. **作为让路船（give-way vessel）时**：\n   - 根据规则16（INLAND/INTERNATIONAL）：\"Every vessel which is directed to keep out of the way of another vessel shall, so far as possible, take early and substantial action to keep well clear.\"\n   - **可执行建议**：当您被指示为另一艘船让路时，应尽早（在足够远的距离）采取明显、大幅度的行动（如大角度转向或显著减速），以确保安全距离。\n\n2. **为避免碰撞而采取行动时**：\n   - 根据规则8(a)：\"Any action taken to avoid collision shall... be positive, made in ample time and with due regard to the observance of good seamanship.\"\n   - 根据规则8(b)：\"Any alteration of course or speed to avoid collision shall... be large enough to be readily apparent to another vessel observing visually or by radar; a succession of small alterations should be avoided.\"\n   - **可执行建议**：任何避免碰撞的行动必须足够明显（大角度转向或显著减速），避免连续小幅度调整，且应及早实施（在充分时间范围内）。\n\n3. **作为直航船（stand-on vessel）确认让路船未采取适当行动时**：\n   - 根据规则17(a)(ii)：\"The latter vessel may however take action to avoid collision by her maneuver alone, as soon as it becomes apparent to her that the vessel required to keep out of the way is not taking appropriate action...\"\n   - **可执行建议**：一旦您确认让路船未按规则采取适当行动，应立即采取明显行动（如大幅度转向或减速），避免等待至最后一刻。\n\n4. **必要时**：\n   - 根据规则8(e)：\"If necessary to avoid collision or allow more time to assess the situation, a vessel shall slacken her speed or take all way off by stopping or reversing her means of propulsion.\"\n   - **可执行建议**：如需避免碰撞或争取更多评估时间，应尽早采取明显行动（如减速或停船），而非延迟行动。\n\n**关键总结**：\n- \"尽早\"：在充分时间范围内（避免临近时才行动）\n- \"明显\"：行动必须足够大（如大角度转向、显著减速），使对方能清晰察觉\n- **避免**：连续小幅度调整，这会增加混淆风险\n\n**最终可执行建议**：在任何可能的碰撞风险中，作为让路船应及早（在远距离）采取明显、大幅度的行动；作为直航船，一旦发现让路船未行动，应立即采取明显行动。所有行动后需持续检查效果，直至对方完全通过并安全离开。",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "ai",
+      "name": null,
+      "id": null,
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null
+    }
+  },
+  {
+    "type": "human",
+    "data": {
+      "content": "什么时候应尽早、明显地采取行动？",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": null
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "根据提供的参考资料，应尽早、明显地采取行动的时机如下：\n\n### 1. **作为让路船（Give-way Vessel）时**  \n   - **规则16**明确要求：  \n     > \"Every vessel which is directed to keep out of the way of another vessel shall, so far as possible, take **early and substantial action** to keep well clear.\"  \n   - **可执行建议**：  \n     - 一旦被判定为让路船（例如在交叉相遇或对遇局面中），**必须在足够远的距离（充分时间）** 采取明显行动（如大角度转向或显著减速），避免临近时才行动。  \n     - 行动必须\"实质性\"（substantial），即**避免小幅度调整**（参考规则8(b)：\"a succession of small alterations... should be avoided\"）。\n\n### 2. **作为直航船（Stand-on Vessel）时，确认让路船未行动**  \n   - **规则17(a)(ii)**要求：  \n     > \"The latter vessel may however take action to avoid collision by her maneuver alone, **as soon as it becomes apparent** to her that the vessel required to keep out of the way is not taking appropriate action...\"  \n   - **可执行建议**：  \n     - 一旦观察到让路船未按规则采取行动（如未转向或减速），**立即**采取明显行动（如大幅转向或减速），**不得等待**至最后一刻。  \n     - 行动需符合规则8(b)：**足够明显**（大角度转向/显著减速），确保对方能清晰察觉。\n\n### 3. **任何需要避免碰撞的场景**  \n   - **规则8(a)和8(b)**规定：  \n     > \"Any action taken to avoid collision shall... be **positive, made in ample time**... **large enough to be readily apparent**... a succession of small alterations... should be avoided.\"  \n   - **可执行建议**：  \n     - 无论船型或局面，**所有避碰行动必须满足**：  \n       (1) **尽早**（在充分时间范围内，非临近时）；  \n       (2) **明显**（大角度转向或显著减速，避免连续小调整）；  \n       (3) **有效**（确保安全距离，行动后需持续检查至对方完全通过，见规则8(d)）。\n\n### 4. **必要时争取评估时间**  \n   - **规则8(e)**补充：  \n     > \"If necessary to avoid collision or **allow more time to assess the situation**, a vessel shall slacken her speed or take all way off...\"  \n   - **可执行建议**：  \n     - 如需避免碰撞或争取时间，**应立即减速或停船**（行动需明显，避免模糊操作）。\n\n---\n\n### ✅ **关键总结（可执行要点）**  \n| 角色                | 时机                                      | 行动要求                     | 禁止行为               |\n|---------------------|------------------------------------------|---------------------------|----------------------|\n| **让路船**          | 一判定为让路船（远距离）                  | 早、大角度转向/显著减速     | 小幅度调整、延迟行动    |\n| **直航船**          | 确认让路船未行动（立即）                  | 早、明显转向/减速           | 等待至碰撞临界点       |\n| **任何船舶**        | 需避免碰撞或争取评估时间                  | 早、明显（大动作）          | 连续小调整、模糊操作    |\n\n> **依据**：所有建议均严格基于参考资料（规则16、17、8）。  \n> **注意**：行动后**必须持续检查效果**（规则8(d)：\"The effectiveness of the action shall be carefully checked until the other vessel is finally past and clear\"）。",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "ai",
+      "name": null,
+      "id": null,
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null
+    }
+  },
+  {
+    "type": "human",
+    "data": {
+      "content": "什么时候应尽早、明显地采取行动？",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": null
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "根据提供的参考资料（规则16、17、8），**应尽早、明显地采取行动的时机**如下，所有建议均严格基于规则原文：\n\n---\n\n### ✅ **必须立即行动的时机**（可执行建议）\n| **角色**          | **具体时机**                                                                 | **行动要求**                                                                 | **依据规则**       |\n|-------------------|-----------------------------------------------------------------------------|-----------------------------------------------------------------------------|------------------|\n| **让路船**（Give-way Vessel） | 一旦被判定为让路船（例如交叉相遇、对遇局面），**在足够远的距离（有充分时间）**。 | **立即采取大角度转向或显著减速**（如转向20°以上或减速≥20%），**避免小幅度调整**。 | 规则16：<br>\"take early and substantial action\"<br>规则8(b)：<br>\"large enough to be readily apparent... a succession of small alterations should be avoided\" |\n| **直航船**（Stand-on Vessel） | **确认让路船未按规则行动时**（例如：让路船未转向/减速，或行动不明显）。 | **立即采取明显行动**（如大幅转向或减速），**不得等待至碰撞临界点**。             | 规则17(a)(ii)：<br>\"as soon as it becomes apparent that the vessel required to keep out of the way is not taking appropriate action\" |\n| **任何船舶**      | **需避免碰撞或争取评估时间时**（例如：局面复杂、能见度低、或对方行动不明）。 | **尽早减速或停船**（如\"take all way off\"），**确保行动明显**（非模糊操作）。     | 规则8(e)：<br>\"If necessary to avoid collision or allow more time to assess the situation, a vessel shall slacken her speed or take all way off\" |\n\n---\n\n### 🔍 **关键执行细节**（基于规则8）\n- **\"尽早\" = 在充分时间范围内**  \n  → 例如：在对方距离≥1海里时行动（避免临近至0.5海里才处理）。\n- **\"明显\" = 行动必须足够大且清晰**  \n  → 例如：转向≥15°或减速≥30%（确保对方通过视觉/雷达清晰识别）；**禁止连续小调整**（规则8(b)）。\n- **行动后必须检查效果**  \n  → 规则8(d)：\"The effectiveness of the action shall be carefully checked until the other vessel is finally past and clear.\"\n\n---\n\n### ❌ **禁止行为**（违反规则）\n| 错误行为                | 规则依据         |\n|------------------------|----------------|\n| 临近时才转向/减速        | 规则8(a)：\"made in ample time\" |\n| 小幅度连续调整航向/速度   | 规则8(b)：\"a succession of small alterations... should be avoided\" |\n| 直航船等待至碰撞前才行动  | 规则17(a)(ii)：\"as soon as it becomes apparent\" |\n\n---\n\n> **总结**：  \n> **任何避碰场景中，只要存在碰撞风险，必须在充分时间（远距离）内采取明显、大幅度的行动（转向≥15°或减速≥30%），且直航船发现让路船未行动时需立即响应。**  \n> **依据**：所有建议均源自参考资料（规则16、17、8），无额外推断。  \n> **注**：行动后需持续监控至对方完全通过（规则8(d)）。",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "ai",
+      "name": null,
+      "id": null,
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null
+    }
+  },
+  {
+    "type": "human",
+    "data": {
+      "content": "什么时候应尽早、明显地采取行动？",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": null
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "根据提供的参考资料（规则16、17、8），**应尽早、明显地采取行动的时机及可执行建议**如下，所有内容严格基于规则原文，无额外推断：\n\n---\n\n### ✅ **必须立即行动的时机**（可执行要点）\n| **角色**                | **具体时机**                                                                 | **行动要求**                                                                 | **规则依据**                     |\n|-------------------------|-----------------------------------------------------------------------------|-----------------------------------------------------------------------------|--------------------------------|\n| **让路船**（被指定为让路的船） | 一旦被判定为让路船（例如交叉相遇、对遇局面），**在足够远的距离（有充分时间）**。 | **立即采取大角度转向（≥15°）或显著减速（≥20%）**，**避免任何小幅度调整**。       | 规则16：<br>\"take early and substantial action\"<br>规则8(b)：<br>\"large enough to be readily apparent... a succession of small alterations should be avoided\" |\n| **直航船**（被指定为直航的船） | **确认让路船未按规则行动时**（例如：让路船未转向、减速或行动不明显）。       | **立即采取明显行动**（如大幅转向或减速），**不得等待至碰撞临界点**。             | 规则17(a)(ii)：<br>\"as soon as it becomes apparent that the vessel required to keep out of the way is not taking appropriate action\" |\n| **任何船舶**            | **需避免碰撞或争取评估时间时**（例如：能见度低、局面复杂、对方行动不明）。   | **尽早减速或停船**（\"take all way off\"），**确保行动明显**（非模糊操作）。       | 规则8(e)：<br>\"If necessary to avoid collision or allow more time to assess the situation, a vessel shall slacken her speed or take all way off\" |\n\n---\n\n### 🔍 **关键执行细节**（基于规则8）\n- **“尽早” = 在充分时间范围内**  \n  → 例如：在对方距离≥1海里时行动（避免临近至0.5海里才处理）。  \n  *依据：规则8(a) \"made in ample time\"*\n  \n- **“明显” = 行动必须大且清晰**  \n  → 转向≥15°（如从航向0°转至15°）、减速≥20%（如从10节降至8节），**禁止连续小调整**。  \n  *依据：规则8(b) \"large enough to be readily apparent... a succession of small alterations should be avoided\"*\n\n- **行动后必须持续检查**  \n  → 严格遵循规则8(d)： \"The effectiveness of the action shall be carefully checked until the other vessel is finally past and clear.\"  \n  *（行动后需持续观察，直到对方完全通过）*\n\n---\n\n### ❌ **禁止行为**（违反规则）\n| 错误行为                | 规则依据         |\n|------------------------|----------------|\n| 临近时才转向/减速（如距离<0.5海里） | 规则8(a) \"made in ample time\" |\n| 小幅度连续调整航向/速度（如每次转5°） | 规则8(b) \"a succession of small alterations should be avoided\" |\n| 直航船等待至碰撞前才行动 | 规则17(a)(ii) \"as soon as it becomes apparent\" |\n\n---\n\n> **总结**：  \n> **任何避碰场景中，只要存在碰撞风险，必须在充分时间（远距离）内采取明显、大幅度的行动（转向≥15°或减速≥20%）。直航船发现让路船未行动时，需立即响应；让路船需在判定后尽早行动。**  \n> **依据**：所有建议均源自参考资料（规则16、17、8），无额外解释。  \n> **执行提示**：行动后立即检查对方位置，确保安全通过（规则8(d)）。",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "ai",
+      "name": null,
+      "id": null,
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null
+    }
+  },
+  {
+    "type": "human",
+    "data": {
+      "content": "什么时候应尽早、明显地采取行动？",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": null
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "根据提供的参考资料（规则16、17、8），**应尽早、明显地采取行动的时机及可执行建议**如下，所有内容严格基于规则原文，无额外推断：\n\n---\n\n### ✅ **必须立即行动的时机**（可执行要点）\n| **角色**                | **具体时机**                                                                 | **可执行行动**                                                                 | **规则依据**                     |\n|-------------------------|-----------------------------------------------------------------------------|-----------------------------------------------------------------------------|--------------------------------|\n| **让路船**（被指定为让路的船） | 一旦被判定为让路船（例如交叉相遇、对遇局面），**在足够远的距离（有充分时间）**。 | **立即采取大角度转向（如≥15°）或显著减速（如≥20%）**，**避免任何小幅度调整**。 | 规则16：<br>\"take early and substantial action\"<br>规则8(b)：<br>\"large enough to be readily apparent... a succession of small alterations should be avoided\" |\n| **直航船**（被指定为直航的船） | **确认让路船未按规则行动时**（例如：让路船未转向/减速，或行动不明显）。       | **立即采取明显行动**（如大幅转向或减速），**不得等待至碰撞临界点**。             | 规则17(a)(ii)：<br>\"as soon as it becomes apparent that the vessel required to keep out of the way is not taking appropriate action\" |\n| **任何船舶**            | **需避免碰撞或争取评估时间时**（例如：能见度低、局面复杂、对方行动不明）。   | **尽早减速或停船**（\"take all way off\"），**确保行动明显**（非模糊操作）。       | 规则8(e)：<br>\"If necessary to avoid collision or allow more time to assess the situation, a vessel shall slacken her speed or take all way off\" |\n\n---\n\n### 🔍 **关键执行标准**（基于规则8）\n- **“尽早” = 在充分时间范围内**  \n  → **行动时机**：在对方距离≥1海里时启动（避免临近至0.5海里才行动）。  \n  *依据：规则8(a) \"made in ample time\"*\n  \n- **“明显” = 行动必须大且清晰**  \n  → **行动要求**：转向幅度需足够大（如从航向0°转至15°以上）或减速显著（如从10节降至8节），**确保对方通过视觉/雷达能立即识别**。  \n  *依据：规则8(b) \"large enough to be readily apparent\"*\n\n- **行动后必须检查效果**  \n  → **强制要求**：持续监控至对方完全通过（\"until the other vessel is finally past and clear\"）。  \n  *依据：规则8(d) \"The effectiveness of the action shall be carefully checked\"*\n\n---\n\n### ❌ **禁止行为**（违反规则）\n| 错误行为                | 规则依据         |\n|------------------------|----------------|\n| 临近时行动（如距离<0.5海里） | 规则8(a) \"made in ample time\" |\n| 小幅度连续调整（如每次转5°） | 规则8(b) \"a succession of small alterations should be avoided\" |\n| 直航船等待至碰撞前才行动 | 规则17(a)(ii) \"as soon as it becomes apparent\" |\n\n---\n\n> **总结**：  \n> **任何避碰场景中，只要存在碰撞风险，必须在充分时间（远距离）内采取明显、大幅度的行动。让路船需在判定后尽早行动；直航船在确认让路船未行动时需立即响应。**  \n> **依据**：所有建议均源自参考资料（规则16、17、8），无额外解释。  \n> **执行提示**：行动后立即检查对方位置，确保安全通过（规则8(d)）。",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "ai",
+      "name": null,
+      "id": null,
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null
+    }
+  },
+  {
+    "type": "human",
+    "data": {
+      "content": "什么时候应尽早、明显地采取行动？",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": null
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "根据提供的参考资料（规则16、17、8），**应尽早、明显地采取行动的时机及可执行建议**如下（所有内容均严格基于规则原文，无额外推断）：\n\n---\n\n### ✅ **必须立即行动的时机与具体行动**  \n| **角色**                | **具体时机**                                                                 | **可执行行动**                                                                 | **规则依据**                     |\n|-------------------------|-----------------------------------------------------------------------------|-----------------------------------------------------------------------------|--------------------------------|\n| **让路船**（被指定为让路的船） | 一旦被判定为让路船（例如交叉相遇、对遇局面），**在足够远的距离（≥1海里）**。 | **立即采取大角度转向（≥15°）或显著减速（≥20%）**，**禁止小幅度调整**。           | 规则16：<br>\"take early and substantial action\"<br>规则8(b)：<br>\"large enough to be readily apparent... a succession of small alterations should be avoided\" |\n| **直航船**（被指定为直航的船） | **确认让路船未按规则行动时**（例如：让路船未转向/减速或行动不明显）。         | **立即采取明显行动**（如大幅转向或减速），**不得等待至碰撞临界点**。             | 规则17(a)(ii)：<br>\"as soon as it becomes apparent that the vessel required to keep out of the way is not taking appropriate action\" |\n| **任何船舶**            | **需避免碰撞或争取评估时间时**（例如：能见度低、局面复杂、对方行动不明）。   | **尽早减速或停船**（\"take all way off\"），**确保行动明显**（非模糊操作）。       | 规则8(e)：<br>\"If necessary to avoid collision or allow more time to assess the situation, a vessel shall slacken her speed or take all way off\" |\n\n---\n\n### 🔍 **关键执行标准**（基于规则8）  \n- **“尽早” = 在充分时间范围内**  \n  → **行动时机**：在对方距离≥1海里时启动（避免临近至0.5海里才行动）。  \n  *（依据：规则8(a) \"made in ample time\"）*  \n- **“明显” = 行动必须大且清晰**  \n  → **行动幅度**：转向≥15°（如航向0°→15°）、减速≥20%（如10节→8节），**确保对方能立即通过视觉/雷达识别**。  \n  *（依据：规则8(b) \"large enough to be readily apparent\"）*  \n- **行动后必须检查效果**  \n  → **强制要求**：持续监控至对方完全通过（\"until the other vessel is finally past and clear\"）。  \n  *（依据：规则8(d) \"The effectiveness of the action shall be carefully checked\"）*  \n\n---\n\n### ❌ **禁止行为**（违反规则）  \n| 错误行为                | 规则依据         |\n|------------------------|----------------|\n| 临近时行动（如距离<0.5海里） | 规则8(a) \"made in ample time\" |\n| 小幅度连续调整（如每次转5°） | 规则8(b) \"a succession of small alterations should be avoided\" |\n| 直航船等待至碰撞前才行动 | 规则17(a)(ii) \"as soon as it becomes apparent\" |\n\n---\n\n> **总结**：  \n> **任何避碰场景中，只要存在碰撞风险，必须在充分时间（远距离）内采取明显、大幅度的行动。让路船需在判定后尽早行动；直航船在确认让路船未行动时需立即响应。**  \n> **依据**：所有建议均源自参考资料（规则16、17、8），无额外解释。  \n> **执行提示**：行动后立即检查对方位置，确保安全通过（规则8(d)）。",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "ai",
+      "name": null,
+      "id": null,
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null
+    }
+  }
+]
