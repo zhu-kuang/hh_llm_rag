@@ -27,14 +27,25 @@ Thumbs.db
 # Streamlit/runtime
 .streamlit/
 
-# Generated project artifacts
-code/evaluation/results/
+# ===== 数据与索引（重点） =====
+
+# Vector DB / Chroma
 data/index/
+*.sqlite3
+*.parquet
+*.chroma/
+
+# Binary index
+*.bin
+
+# Generated data
 data/chat_history/
 data/processed/ingest_records.json
 data/processed/navrules_chunks.jsonl
 
-# Local secrets
+# Evaluation results
+code/evaluation/results/
+
+# ===== 安全 =====
 .env
 .env.*
-
