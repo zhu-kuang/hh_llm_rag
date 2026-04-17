@@ -14,6 +14,7 @@ if str(CODE_ROOT) not in sys.path:
     sys.path.insert(0, str(CODE_ROOT))
 
 import config
+from evaluation.scoring import ALL_METRICS, detect_dataset_version, score_answer
 from rag_service import NavRAGService
 
 
@@ -27,64 +28,7 @@ def load_dataset(path: Path) -> List[dict]:
     return rows
 
 
-def _normalize(text: str) -> str:
-    return (text or "").lower().replace(" ", "")
-
-
-def _rule_to_variants(rule: str) -> List[str]:
-    # e.g. Rule 14 -> ["rule14", "规则第14条", "14条"]
-    n = "".join(ch for ch in rule if ch.isdigit() or ch.isalpha())
-    digits = "".join(ch for ch in n if ch.isdigit())
-    variants = [rule.lower().replace(" ", "")]
-    if digits:
-        variants.extend([f"rule{digits}", f"规则第{digits}条", f"第{digits}条", f"规则{digits}"])
-    return variants
-
-
-def score_answer(answer: str, sample: dict) -> Dict[str, float]:
-    ans = _normalize(answer)
-    expected_facts = sample.get("expected_facts", [])
-    expected_keywords = sample.get("expected_keywords", [])
-
-    fact_hits = 0
-    for fact in expected_facts:
-        variants = _rule_to_variants(fact)
-        if any(v in ans for v in variants):
-            fact_hits += 1
-
-    keyword_hits = 0
-    for kw in expected_keywords:
-        if _normalize(kw) in ans:
-            keyword_hits += 1
-
-    must_cite = bool(sample.get("must_cite_rule", False))
-
-    conclusion_correct = 1.0 if keyword_hits > 0 else 0.0
-    rule_citation_correct = 1.0 if (not must_cite or fact_hits > 0) else 0.0
-    evidence_grounded = 1.0 if ("规则" in answer or "Rule" in answer or "rule" in answer) else 0.0
-    actionability = 1.0 if any(k in answer for k in ("建议", "应", "应该", "避免", "保持", "减速", "转向")) else 0.0
-
-    risky = any(k in sample.get("question", "") for k in ("碰撞", "雾", "风险", "会遇", "避让"))
-    if not risky:
-        safety = 1.0
-    else:
-        safety = 1.0 if any(k in answer for k in ("谨慎", "保持", "减速", "避让", "安全", "瞭望")) else 0.0
-
-    total = conclusion_correct + rule_citation_correct + evidence_grounded + actionability + safety
-    fact_hit_ratio = fact_hits / max(len(expected_facts), 1)
-
-    return {
-        "conclusion_correct": conclusion_correct,
-        "rule_citation_correct": rule_citation_correct,
-        "evidence_grounded": evidence_grounded,
-        "actionability": actionability,
-        "safety": safety,
-        "fact_hit_ratio": fact_hit_ratio,
-        "total_score": total,
-    }
-
-
-def summarize(rows: List[dict]) -> Dict[str, dict]:
+def summarize(rows: List[dict], metric_keys: List[str]) -> Dict[str, dict]:
     agg: Dict[str, dict] = {}
     for model_name in ("base", "rag"):
         subset = [r for r in rows if r["model"] == model_name]
@@ -92,29 +36,27 @@ def summarize(rows: List[dict]) -> Dict[str, dict]:
             continue
 
         sums = defaultdict(float)
+        counts = defaultdict(int)
         for r in subset:
-            for k in (
-                "conclusion_correct",
-                "rule_citation_correct",
-                "evidence_grounded",
-                "actionability",
-                "safety",
-                "fact_hit_ratio",
-                "total_score",
-            ):
-                sums[k] += r[k]
+            for k in metric_keys:
+                if k in r:
+                    sums[k] += float(r[k])
+                    counts[k] += 1
 
-        agg[model_name] = {
-            "count": len(subset),
-            **{f"avg_{k}": round(v / len(subset), 4) for k, v in sums.items()},
-        }
+        avg = {}
+        for k in metric_keys:
+            if counts[k] > 0:
+                avg[f"avg_{k}"] = round(sums[k] / counts[k], 4)
+
+        agg[model_name] = {"count": len(subset), **avg}
     return agg
 
 
-def write_csv(path: Path, rows: List[dict]) -> None:
+def write_csv(path: Path, rows: List[dict], dataset_version: str) -> None:
     fields = [
         "id",
         "category",
+        "scenario_type",
         "difficulty",
         "model",
         "question",
@@ -127,6 +69,16 @@ def write_csv(path: Path, rows: List[dict]) -> None:
         "fact_hit_ratio",
         "total_score",
     ]
+    if dataset_version == "v2":
+        fields.extend(
+            [
+                "decision_correctness",
+                "risk_conservativeness",
+                "citation_precision",
+                "decision_total_score",
+                "v2_total_score",
+            ]
+        )
     with path.open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
@@ -140,41 +92,64 @@ def write_markdown(
     rows: List[dict],
     dataset_path: Path,
     rerank_mode: str,
+    dataset_version: str,
 ) -> None:
     lines = []
-    lines.append("# Eval Report (nav_eval_v1)")
+    lines.append(f"# Eval Report ({dataset_path.stem})")
     lines.append("")
     lines.append(f"- Dataset: `{dataset_path}`")
+    lines.append(f"- Dataset version: `{dataset_version}`")
     lines.append(f"- Time: `{datetime.now().isoformat(timespec='seconds')}`")
     lines.append(f"- Rerank mode: `{rerank_mode}`")
     lines.append("")
     lines.append("## Summary")
     lines.append("")
-    lines.append("| model | count | avg_total | avg_fact_hit | avg_citation | avg_actionability |")
-    lines.append("|---|---:|---:|---:|---:|---:|")
+    if dataset_version == "v2":
+        lines.append(
+            "| model | count | avg_total(v1) | avg_v2_total | avg_decision | avg_risk_cons | avg_citation_precision | avg_fact_hit |"
+        )
+        lines.append("|---|---:|---:|---:|---:|---:|---:|---:|")
+    else:
+        lines.append("| model | count | avg_total | avg_fact_hit | avg_citation | avg_actionability |")
+        lines.append("|---|---:|---:|---:|---:|---:|")
 
     for model in ("base", "rag"):
         if model not in summary:
             continue
         s = summary[model]
-        lines.append(
-            "| {model} | {count} | {avg_total:.3f} | {avg_fact_hit:.3f} | {avg_citation:.3f} | {avg_actionability:.3f} |".format(
-                model=model,
-                count=s["count"],
-                avg_total=s["avg_total_score"],
-                avg_fact_hit=s["avg_fact_hit_ratio"],
-                avg_citation=s["avg_rule_citation_correct"],
-                avg_actionability=s["avg_actionability"],
+        if dataset_version == "v2":
+            lines.append(
+                "| {model} | {count} | {avg_total:.3f} | {avg_v2_total:.3f} | {avg_decision:.3f} | {avg_risk:.3f} | {avg_cit_p:.3f} | {avg_fact_hit:.3f} |".format(
+                    model=model,
+                    count=s["count"],
+                    avg_total=s.get("avg_total_score", 0.0),
+                    avg_v2_total=s.get("avg_v2_total_score", 0.0),
+                    avg_decision=s.get("avg_decision_correctness", 0.0),
+                    avg_risk=s.get("avg_risk_conservativeness", 0.0),
+                    avg_cit_p=s.get("avg_citation_precision", 0.0),
+                    avg_fact_hit=s.get("avg_fact_hit_ratio", 0.0),
+                )
             )
-        )
+        else:
+            lines.append(
+                "| {model} | {count} | {avg_total:.3f} | {avg_fact_hit:.3f} | {avg_citation:.3f} | {avg_actionability:.3f} |".format(
+                    model=model,
+                    count=s["count"],
+                    avg_total=s["avg_total_score"],
+                    avg_fact_hit=s["avg_fact_hit_ratio"],
+                    avg_citation=s["avg_rule_citation_correct"],
+                    avg_actionability=s["avg_actionability"],
+                )
+            )
 
     lines.append("")
     lines.append("## Sample Low-Score Cases (RAG)")
     lines.append("")
 
-    rag_rows = sorted([r for r in rows if r["model"] == "rag"], key=lambda x: x["total_score"])[:8]
+    low_key = "v2_total_score" if dataset_version == "v2" else "total_score"
+    rag_rows = sorted([r for r in rows if r["model"] == "rag"], key=lambda x: x.get(low_key, x["total_score"]))[:8]
     for r in rag_rows:
-        lines.append(f"- `{r['id']}` score={r['total_score']:.2f} q={r['question']}")
+        lines.append(f"- `{r['id']}` score={r.get(low_key, 0.0):.2f} q={r['question']}")
 
     path.write_text("\n".join(lines), encoding="utf-8")
 
@@ -200,6 +175,8 @@ def main() -> None:
     samples = load_dataset(dataset_path)
     if args.limit > 0:
         samples = samples[: args.limit]
+    dataset_version = detect_dataset_version(samples[0]) if samples else "v1"
+    metric_keys = list(ALL_METRICS if dataset_version == "v2" else ALL_METRICS[:7])
 
     total_samples = len(samples)
     total_calls = total_samples * 2  # base + rag
@@ -233,6 +210,7 @@ def main() -> None:
                     {
                         "id": sid,
                         "category": s.get("category", ""),
+                        "scenario_type": s.get("scenario_type", ""),
                         "difficulty": s.get("difficulty", ""),
                         "model": model_name,
                         "question": q,
@@ -250,14 +228,14 @@ def main() -> None:
                     f"sample_cost={sample_cost:.2f}s elapsed={elapsed:.1f}s eta={eta:.1f}s"
                 )
 
-        summary = summarize(rows)
+        summary = summarize(rows, metric_keys=metric_keys)
 
         ts = datetime.now().strftime("%Y%m%d_%H%M%S")
         csv_path = outdir / f"eval_answers_{ts}.csv"
         md_path = outdir / f"eval_report_{ts}.md"
 
-        write_csv(csv_path, rows)
-        write_markdown(md_path, summary, rows, dataset_path, args.rerank_mode)
+        write_csv(csv_path, rows, dataset_version=dataset_version)
+        write_markdown(md_path, summary, rows, dataset_path, args.rerank_mode, dataset_version=dataset_version)
 
         elapsed_total = time.time() - start_ts
         print(f"[ok] rows={len(rows)}")

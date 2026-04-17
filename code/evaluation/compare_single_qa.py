@@ -13,6 +13,7 @@ if str(CODE_ROOT) not in sys.path:
     sys.path.insert(0, str(CODE_ROOT))
 
 import config
+from evaluation.scoring import detect_dataset_version, score_answer
 from rag_service import NavRAGService
 from evaluation.ragas_eval import build_reference, run_ragas
 
@@ -117,58 +118,7 @@ def _resolve_cases(
     return dedup
 
 
-def _normalize(text: str) -> str:
-    return (text or "").lower().replace(" ", "")
-
-
-def _rule_to_variants(rule: str) -> List[str]:
-    n = "".join(ch for ch in rule if ch.isdigit() or ch.isalpha())
-    digits = "".join(ch for ch in n if ch.isdigit())
-    variants = [rule.lower().replace(" ", "")]
-    if digits:
-        variants.extend([f"rule{digits}", f"规则第{digits}条", f"第{digits}条", f"规则{digits}"])
-    return variants
-
-
-def score_answer(answer: str, sample: dict) -> Dict[str, float]:
-    ans = _normalize(answer)
-    expected_facts = sample.get("expected_facts", [])
-    expected_keywords = sample.get("expected_keywords", [])
-
-    fact_hits = 0
-    for fact in expected_facts:
-        variants = _rule_to_variants(fact)
-        if any(v in ans for v in variants):
-            fact_hits += 1
-
-    keyword_hits = 0
-    for kw in expected_keywords:
-        if _normalize(kw) in ans:
-            keyword_hits += 1
-
-    must_cite = bool(sample.get("must_cite_rule", False))
-    conclusion_correct = 1.0 if keyword_hits > 0 else 0.0
-    rule_citation_correct = 1.0 if (not must_cite or fact_hits > 0) else 0.0
-    evidence_grounded = 1.0 if ("规则" in answer or "Rule" in answer or "rule" in answer) else 0.0
-    actionability = 1.0 if any(k in answer for k in ("建议", "应", "应该", "避免", "保持", "减速", "转向")) else 0.0
-
-    risky = any(k in sample.get("question", "") for k in ("碰撞", "雾", "风险", "会遇", "避让"))
-    safety = 1.0 if (not risky or any(k in answer for k in ("谨慎", "保持", "减速", "避让", "安全", "瞭望"))) else 0.0
-
-    total = conclusion_correct + rule_citation_correct + evidence_grounded + actionability + safety
-    fact_hit_ratio = fact_hits / max(len(expected_facts), 1)
-    return {
-        "conclusion_correct": conclusion_correct,
-        "rule_citation_correct": rule_citation_correct,
-        "evidence_grounded": evidence_grounded,
-        "actionability": actionability,
-        "safety": safety,
-        "fact_hit_ratio": fact_hit_ratio,
-        "total_score": total,
-    }
-
-
-def _format_metrics(metrics: dict | None) -> List[str]:
+def _format_metrics(metrics: dict | None, dataset_version: str = "v1") -> List[str]:
     if not metrics:
         return ["- N/A (no dataset annotation for this question)"]
     keys = [
@@ -180,6 +130,16 @@ def _format_metrics(metrics: dict | None) -> List[str]:
         "fact_hit_ratio",
         "total_score",
     ]
+    if dataset_version == "v2":
+        keys.extend(
+            [
+                "decision_correctness",
+                "risk_conservativeness",
+                "citation_precision",
+                "decision_total_score",
+                "v2_total_score",
+            ]
+        )
     lines = []
     for k in keys:
         v = metrics.get(k)
@@ -243,8 +203,10 @@ def write_markdown(path: Path, payload: dict) -> None:
         f"- Rerank mode: `{payload['rerank_mode']}`",
         f"- Chat model: `{payload['chat_model']}`",
         f"- Cases: `{len(payload['items'])}`",
+        f"- Dataset version: `{payload.get('dataset_version', 'v1')}`",
         "",
     ]
+    dataset_version = str(payload.get("dataset_version", "v1"))
     for i, item in enumerate(payload["items"], start=1):
         sid = item.get("sample_id", "")
         header = f"## Case {i}"
@@ -264,7 +226,7 @@ def write_markdown(path: Path, payload: dict) -> None:
                 "",
                 "### Base Metrics",
                 "",
-                *_format_metrics(item.get("base_metrics")),
+                *_format_metrics(item.get("base_metrics"), dataset_version=dataset_version),
                 "",
                 "### Base Ragas Metrics",
                 "",
@@ -276,7 +238,7 @@ def write_markdown(path: Path, payload: dict) -> None:
                 "",
                 "### RAG Metrics",
                 "",
-                *_format_metrics(item.get("rag_metrics")),
+                *_format_metrics(item.get("rag_metrics"), dataset_version=dataset_version),
                 "",
                 "### RAG Ragas Metrics",
                 "",
@@ -328,6 +290,8 @@ def main() -> None:
 
     outdir = Path(args.outdir)
     outdir.mkdir(parents=True, exist_ok=True)
+    dataset_rows = load_dataset(Path(args.dataset))
+    dataset_version = detect_dataset_version(dataset_rows[0]) if dataset_rows else "v1"
 
     old_rerank_mode = config.RERANK_MODE
     config.RERANK_MODE = args.rerank_mode
@@ -394,6 +358,7 @@ def main() -> None:
             "time": datetime.now().isoformat(timespec="seconds"),
             "rerank_mode": args.rerank_mode,
             "chat_model": config.CHAT_MODEL_NAME,
+            "dataset_version": dataset_version,
             "items": items,
         }
 

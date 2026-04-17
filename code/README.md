@@ -25,9 +25,11 @@ Build a navigation-domain RAG assistant using `data/navrules.pdf` as first-party
 - `chat_history_store.py`: local JSON chat history
 - `app/chat_app.py`: Streamlit chat UI
 - `evaluation/run_eval.py`: end-to-end answer eval (`base` vs `rag`)
+- `evaluation/build_nav_eval_v2.py`: build decision-oriented eval set (`nav_eval_v2`)
 - `evaluation/retrieval_eval.py`: retrieval metrics eval (Recall/MRR/nDCG)
 - `evaluation/ragas_eval.py`: Ragas eval (faithfulness/relevancy/context recall)
 - `evaluation/dataset/nav_eval_v1.jsonl`: v1 benchmark set (60 samples)
+- `evaluation/dataset/nav_eval_v2.jsonl`: v2 decision benchmark set (20 samples)
 
 ## 4. Run
 ```bash
@@ -69,6 +71,7 @@ cd /home/zhukuang/projects/HH_llm/code
 
 # Answer quality (needs model API key)
 python evaluation/run_eval.py --limit 20
+python evaluation/run_eval.py --dataset evaluation/dataset/nav_eval_v2.jsonl --limit 20
 python evaluation/run_eval.py --limit 20 --rerank-mode keyword
 python evaluation/run_eval.py --limit 20 --rerank-mode cross_encoder
 
